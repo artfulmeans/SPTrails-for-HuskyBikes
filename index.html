@@ -48,7 +48,7 @@ input[type=range]{display:block;width:100%;height:44px;margin-top:4px;accent-col
 .det{padding:4px 0 28px 46px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
 .det p{margin:0 0 12px;max-width:66ch}
 dl{margin:0 0 14px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 12px}dt{color:var(--mut)}dd{margin:0}
-.hrs{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:2px;margin:8px 0;max-width:560px}.hrs span{text-align:center;font-size:13px;line-height:1.3}.hrs i{display:block;font-style:normal;height:18px;white-space:nowrap}.hrs b{display:block;font-weight:600;padding:6px 0;background:#cfe3fb;color:#0a2f63}.hrs .sf b{background:#ff9a4d;color:#2b1200}@media(max-width:560px){dd .hrs{grid-template-columns:repeat(9,minmax(0,1fr))}dd .hrs span:nth-child(n+10){display:none}}
+.hrs{display:grid;grid-template-columns:repeat(var(--n,14),minmax(0,1fr));gap:2px;margin:8px 0;max-width:560px}.hrs span{text-align:center;font-size:13px;line-height:1.3}.hrs i{display:block;font-style:normal;height:18px;white-space:nowrap}.hrs b{display:block;font-weight:600;padding:6px 0;background:#cfe3fb;color:#0a2f63}.hrs .sf b{background:#ff9a4d;color:#2b1200}@media(max-width:560px){dd .hrs:not(.dy){grid-template-columns:repeat(9,minmax(0,1fr))}dd .hrs:not(.dy) span:nth-child(n+10){display:none}.dy{grid-template-columns:repeat(8,minmax(0,1fr))}.dy span:nth-child(even){display:none}}
 .log{background:var(--soft);padding:16px;border-radius:8px;align-self:start;display:grid;gap:12px}
 .lnk{display:flex;flex-wrap:wrap;gap:4px 18px}.lnk a{padding:6px 0}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:10px 12px 10px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}thead th{border:0}
@@ -61,6 +61,7 @@ th button{background:none;border:0;padding:8px 0;font-weight:600;text-align:left
 <h1>Saint Paul Trails for Husky Bikes</h1>
 <p style="margin-top:14px;font-weight:600" id="cl">What are the trails like?</p>
 <div class="conds" id="conds" role="group" aria-labelledby="cl"></div>
+<div id="dayw" style="margin-top:16px" hidden><p id="dl" style="font-weight:600;margin:0">Which day?</p><div class="conds" id="day" role="group" aria-labelledby="dl"></div></div>
 <p class="tip" id="tip"></p><p class="tip" id="est">Status and melting are estimates, so check with the trail crew before you drive.</p>
 <div class="segs"><div><p id="tl">How far?</p><div class="conds" id="trip" role="group" aria-labelledby="tl"></div></div><div><p id="fl">What kind of ride?</p><div class="conds" id="feel" role="group" aria-labelledby="fl"></div></div></div>
 <div class="top"><div><svg id="map" role="group" aria-label="Trails by direction and distance from your start"></svg><p class="tip" style="text-align:center;margin-inline:auto">Solid white is a good bet, white with an orange edge is partly open, orange means check first, faint means skip.</p></div>
@@ -80,7 +81,7 @@ th button{background:none;border:0;padding:8px 0;font-weight:600;text-align:left
 </div>
 <div class="bar"><p id="count" aria-live="polite" style="font-weight:600"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="vl">List</button><button class="btn" id="vt">Compare</button><button class="btn" id="reset">Reset filters</button></div></div>
 <div id="list"></div><div id="table" class="scroll" hidden></div>
-<p class="mut" style="margin-top:28px;max-width:75ch">Drive miles are estimates: straight-line distance plus about a quarter, less on long trips. Ride times assume 6 mph, so soft snow will take longer. Flow, scenery and technical ratings are Claude's read of trail descriptions and rider reviews. Trail reports are refreshed each morning and midday from <a href="https://trailbot.com/trails/morc">Trailbot</a> and the Three Rivers Park District, with the crew's own update date. Reports older than five days show as check first. Hourly weather is the National Weather Service forecast, also fetched each morning and midday. The page treats an hour as soft at 34° or above, at 32° or above in sun, or when rain is likely, so it is an estimate and shaded trails may hold up longer. Conditions change fast, so look again before you drive. Rider ranking is Singletracks' order within each state, which covers 138 Minnesota and 391 Wisconsin trails. Trail facts gathered December 25, 2026.</p>
+<p class="mut" style="margin-top:28px;max-width:75ch">Drive miles are estimates: straight-line distance plus about a quarter, less on long trips. Ride times assume 6 mph, so soft snow will take longer. Flow, scenery and technical ratings are Claude's read of trail descriptions and rider reviews. Trail reports are refreshed each morning and midday from <a href="https://trailbot.com/trails/morc">Trailbot</a> and the Three Rivers Park District, with the crew's own update date. Reports older than five days show as check first. Hourly weather is the National Weather Service forecast, loaded when you open the page and every hour it stays open. The page treats an hour as soft at 34° or above, at 32° or above in sun, or when rain is likely, so it is an estimate and shaded trails may hold up longer. Conditions change fast, so look again before you drive. Rider ranking is Singletracks' order within each state, which covers 138 Minnesota and 391 Wisconsin trails. Trail facts gathered December 25, 2026.</p>
 </main>
 <script>
 {
@@ -119,7 +120,7 @@ const T=[
 {id:'sechler',f:2,sc:1,te:1,n:'Sechler Park',c:'Northfield',la:44.454,lo:-93.167,len:3,lv:'EI',w:3,rank:68,ad:'Sechler Park, Northfield, MN',d:'A short, nearly flat out-and-back with a few optional technical features.',wn:'Singletracks lists fat bike grooming. I found no current schedule.',l:[['Rider reviews','https://singletracks.com/bike-trails/sechler-park']]}];
 const TB={'highland-park': 'highland-golf-course/highland-9-fat-bike-tire-trail', 'cuyuna': 'cuyuna-lakes-mtb/cuyuna-country-state-rec-area', 'west-lake-marion': 'lakeville-cycling-association/west-lake-marion', 'woolly': 'woolly-bike-club/woolly-trails', 'lowes-creek': 'corba/lowes-creek', 'kiwanis': 'mamb/kiwanis-recreation-area', 'sechler': 'croct/sechler-park', 'whitetail-ridge': 'korc/whitetail-ridge', 'kinnickinnic': 'wiki-mtb-club/kinnickinnic-state-park-trail', 'willow-river': 'wiki-mtb-club/willow-river-state-park', 'battle-creek': 'morc/battle-creek', 'bertram': 'morc/bertram-chain-of-lakes', 'braemar': 'morc/braemar-trails', 'carver-lake': 'morc/carver-lake-park', 'elm-creek': 'morc/elm-creek', 'hillside': 'morc/hillside-park', 'lake-rebecca': 'morc/lake-rebecca', 'lebanon-hills': 'morc/lebanon-hills', 'lone-lake': 'morc/lone-lake-park', 'river-bottoms': 'morc/minnesota-river-trail', 'monarch': 'morc/monarch-singletrack', 'murphy-hanrehan': 'morc/murphy-hanrehan', 'rice-creek': 'morc/rice-creek-chain-of-lakes', 'salem-hills': 'morc/salem-hills', 'sunfish-lake': 'morc/sunfish-lake-park', 'terrace-oaks': 'morc/terrace-oaks', 'theodore-wirth': 'morc/theodore-wirth-moca-morc-trails'};
 for(const t of T)if(TB[t.id])t.l.push(['Trailbot','https://trailbot.com/trails/'+TB[t.id]]);
-const C={now:['Latest reports','Ranked by what trail crews last reported and the weather over the next hours. Pick a condition instead to plan ahead.'],packed:['Frozen and packed','The best days. Drop your tire pressure and ride while it stays below freezing. Confirm the trail is open first.'],
+const C={now:['Reports and forecast','Ranked by what trail crews last reported and the forecast. Pick a day this week, or pick a condition to plan further ahead.'],packed:['Frozen and packed','The best days. Drop your tire pressure and ride while it stays below freezing. Confirm the trail is open first.'],
 fresh:['Fresh snow','A newly groomed track needs a night to set up, so ungroomed river trails come first. If you leave a rut deeper than an inch, turn around.'],
 ice:['Icy','Flat trails come first. Studded Dillingers help, but steep and off-camber singletrack can still bite.'],
 thaw:['Thawing or muddy','Give singletrack a rest above freezing. Ruts set hard and wreck the trail for everyone. Look for a colder morning.'],
@@ -130,7 +131,8 @@ const D={cond:'now',home:DT,v:4,trip:'near',near:20,far:100,feel:'gb',time:'2',l
 let s={...D},open=null,rep={},auto={},ride={},db=null,mine=false,made=0,draft={};
 try{const o=JSON.parse(localStorage.getItem('dora-trails')||'{}');if(!(o.v>=3)){delete o.home;delete o.cond}if(!(o.v>=4))delete o.feel;Object.assign(s,o,{v:4})}catch{}
 delete s.dist;delete s.len;for(const[k,o]of[['cond',C],['trip',TR],['feel',FE]])if(!o[s[k]])s[k]=D[k];
-const save=()=>{try{localStorage.setItem('dora-trails',JSON.stringify(s))}catch{}};
+s.day='';/* a picked day, as 2026-12-28; empty is today. Never saved. */
+const save=()=>{try{localStorage.setItem('dora-trails',JSON.stringify({...s,day:''}))}catch{}};
 const LV={E:'green',I:'blue',A:'black'},lvl=t=>t.lv?[...t.lv].map(x=>LV[x]).join(', '):'not published';
 const W=['Closes for winter','Winter riding not confirmed','Winter riding allowed, grooming not confirmed','Groomed for fat bikes'];
 const V={go:'Good bet',part:'Partly open',check:'Check first',skip:'Skip it'};
@@ -144,11 +146,31 @@ const day=r=>new Date(r.at).toLocaleDateString('en-US',{month:'short',day:'numer
 /* Weather: wx.t[id] rows are [time, temp F, sun, rain chance, snow]. An hour is soft at 34 F or more, at 32 F or more in sun, or with likely rain. */
 let wx=null;
 const fresh=()=>wx&&Date.now()/1e3-wx.made<108000;
-const hrs=t=>{if(!fresh())return[];const n=Date.now()/1e3-3600;return(wx.t[t.id]||[]).filter(h=>h[0]>n).slice(0,14)};
+/* All trails are on Central time, so hours and days are read there wherever the viewer is. */
+const CT=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}),PT=new Map();
+const pt=n=>{let v=PT.get(n);if(!v){const o={};for(const x of CT.formatToParts(n*1e3))o[x.type]=x.value;v=[o.year+'-'+o.month+'-'+o.day,+o.hour];PT.set(n,v)}return v};
+const hour0=()=>Math.floor(Date.now()/36e5)*3600,today=()=>pt(hour0())[0];
+const on=(t,d)=>(wx.t[t.id]||[]).filter(h=>{const[x,y]=pt(h[0]);return x===d&&y>=6&&y<22});
+const dayList=()=>{if(!fresh())return[];const t=T.find(t=>wx.t[t.id]);return t?[...new Set(wx.t[t.id].map(h=>pt(h[0])[0]))].filter(d=>d>today()&&on(t,d).length>=12):[]};
+const noon=d=>new Date(d+'T12:00:00'),dayName=d=>noon(d).toLocaleDateString('en-US',{weekday:'long'}),dayLong=d=>noon(d).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+const hrs=t=>{if(!fresh())return[];if(s.day)return on(t,s.day);const n=Date.now()/1e3-3600;return(wx.t[t.id]||[]).filter(h=>h[0]>n).slice(0,14)};
 const melts=t=>[10,11,0,1,2].includes(new Date().getMonth())&&!/dry/.test(latest(t)?.tags||'');
 const soft=(t,h)=>h[3]>=50||melts(t)&&(h[1]>=34||h[1]>=32&&!!h[2]);
-const hh=h=>new Date(h[0]*1e3).toLocaleTimeString('en-US',{hour:'numeric'}).toLowerCase();
+const hh=h=>new Date(h[0]*1e3).toLocaleTimeString('en-US',{hour:'numeric',timeZone:'America/Chicago'}).toLowerCase();
+/* A picked day: looks for the longest firm stretch between 6 am and 10 pm. */
+function skyDay(t){
+ const a=hrs(t);if(a.length<3)return null;
+ const m=melts(t),f=a.map(h=>soft(t,h)),need=Math.min(Math.ceil(+s.time||2),3),hi=Math.max(...a.map(h=>h[1])),lo=Math.min(...a.map(h=>h[1])),wet=a.some(h=>h[3]>=50),w=wet?'rain or melting':'melting';
+ const all=wx.t[t.id],pre=all.filter(h=>h[0]<a[0][0]&&h[0]>=a[0][0]-86400),long=m&&all.filter(h=>h[0]>=hour0()&&h[0]<a[0][0]&&h[1]>=37).length>=10;
+ let b=[0,0];for(let i=0,j;i<a.length;i=j+1){j=i;while(j<a.length&&!f[j])j++;if(j-i>b[1]-b[0])b=[i,j]}
+ const ok=b[1]-b[0]>=need,ice=ok&&m&&!f[0]&&pre.some(h=>soft(t,h))?' Could be icy after earlier melting.':'';
+ const more=ice+(!m&&pre.some(h=>h[3]>=50)?' Rain the day before could leave it muddy.':'')+(m&&(a.some(h=>h[4])||pre.some(h=>h[4]))?' Snow is possible, so it may need packing.':'')+(long?' A long thaw before then could change the trail.':'');
+ if(!ok)return{v:hi>=37||wet?'skip':'check',x:w[0].toUpperCase()+w.slice(1)+' likely most of the day, high '+hi+'°.'+more,ice};
+ const end=b[1]===a.length,x=!b[0]&&end?(m?'Cold enough all day, '+lo+'° to '+hi+'°.':'No rain likely, high '+hi+'°.'):!b[0]?'Best before '+hh(a[b[1]])+', then '+w+' is likely.':end?'Firms up from about '+hh(a[b[0]])+', after '+w+'.':'Best from '+hh(a[b[0]])+' to '+hh(a[b[1]])+'.';
+ return{v:long||pt(a[b[0]][0])[1]>14?'check':'go',x:x+more,ice};
+}
 function sky(t){
+ if(s.day)return skyDay(t);
  const a=hrs(t);if(a.length<3)return null;
  const f=a.map(h=>soft(t,h)),need=Math.min(Math.ceil(+s.time||2),3),hi=Math.max(...a.map(h=>h[1])),wet=a.some(h=>h[3]>=50),k=f.indexOf(true),w=wet?'Rain or melting':'Melting';
  const past=(wx.t[t.id]||[]).filter(h=>h[0]<a[0][0]&&h[0]>a[0][0]-64800),ice=!f[0]&&melts(t)&&past.some(h=>soft(t,h))?' Could be icy after earlier melting.':'';
@@ -159,13 +181,14 @@ function sky(t){
  return n>0?{v:'check',x:st+' Better from about '+hh(a[n])+'.'}:{v:hi>=37||wet?'skip':'check',x:st+' No firm stretch in the next '+a.length+' hours.'};
 }
 const judge=t=>{const[v,why]=base(t);if(s.cond!=='now'||v==='skip')return[v,why];const k=sky(t);if(!k)return[v,why];/* Crews mark Freeze/Thaw when a trail is fine below freezing, so a cold forecast clears it. */if(v==='check'&&k.v==='go'&&latest(t)?.status==='caution'&&days(latest(t))<=5)return['go',k.x+' '+why];return[k.v==='skip'?'skip':k.v==='check'?'check':v,k.x+' '+why]};
-const strip=t=>{const a=hrs(t);return a.length<3?'':'<div class="hrs" role="img" aria-label="'+(sky(t)?.x||'')+'">'+a.map((h,i)=>`<span class="${soft(t,h)?'sf':''}"><i>${i%2?'':hh(h).replace(' ','').replace('m','')}</i><b>${h[1]}°</b></span>`).join('')+'</div>'};
+const strip=t=>{const a=hrs(t);return a.length<3?'':'<div class="hrs'+(s.day?' dy':'')+'" style="--n:'+a.length+'" role="img" aria-label="'+(sky(t)?.x||'')+'">'+a.map((h,i)=>`<span class="${soft(t,h)?'sf':''}"><i>${i%2?'':hh(h).replace(' ','').replace('m','')}</i><b>${h[1]}°</b></span>`).join('')+'</div>'};
 function base(t){
  const c=s.cond;
  if(c==='now'){
   const r=latest(t);
   if(!r?.status)return['check','No trail crew report found.'];
   if(r.status==='season'&&days(r)<150)return['skip','Closed for the season.'];
+  if(r.status==='closed'&&s.day&&days(r)<=5)return['check','Reported closed '+ago(r)+', so see if it has reopened.'];
   if(r.status==='closed')return days(r)<=5?['skip','Reported closed '+ago(r)+'.']:['check','Last reported closed '+day(r)+'.'];
   if(days(r)>5)return['check','No report since '+day(r)+'.'];
   const g=r.tags?' '+r.tags[0].toUpperCase()+r.tags.slice(1)+'.':'';
@@ -212,25 +235,26 @@ function map(a){
 const Q=['none','some','good','high'];
 const hr=t=>{const h=t.len/6;return h<.75?Math.round(h*60/5)*5+' minutes':h<1.3?'an hour':(Math.round(h*2)/2+' hours').replace('.5 h','½ h')};
 const rt=t=>!t.len?'Unknown, since the length is not published':t.len>=30?'More than a day of trail':'About '+hr(t)+' to ride it all'+(laps(t)>1?', so plan on '+laps(t)+' laps':'')+'.';
-const ls=t=>{const x=latest(t);return x?.status?'<br>'+ST[x.status]+', '+(days(x)<14?ago(x):day(x)):''};
+const ls=t=>{const x=latest(t),a=s.cond==='now'?hrs(t):[],q=a.map(h=>h[1]);return(x?.status?'<br>'+(s.day?'Crew report: ':'')+ST[x.status]+', '+(days(x)<14?ago(x):day(x)):'')+(a.length<3?'':s.day?'<br>Forecast '+Math.min(...q)+'° to '+Math.max(...q)+'°':'<br>About '+q[0]+'° now')};
 function detail(t){
  const r=rep[t.id],d=draft[t.id]||{},st=d.status??r?.status??'',note=d.note??r?.note??'';
- return`<div class="det"><div><p>${t.d}</p><dl><dt>Verdict</dt><dd><span class="v ${t.v}">${V[t.v]}.</span> ${t.why}</dd>${latest(t)?.status?`<dt>Latest status</dt><dd>${ST[latest(t).status]}${latest(t).tags?', '+esc(latest(t).tags):''}. Updated ${day(latest(t))}, from ${esc(latest(t).source)}. ${esc(latest(t).note)}</dd>`:''}${strip(t)?`<dt>Next hours</dt><dd>${sky(t).x}${strip(t)}</dd>`:''}<dt>Winter</dt><dd>${t.wn}</dd><dt>Difficulty</dt><dd>${lvl(t)}</dd><dt>Ride feel</dt><dd>Flow ${Q[t.f]}, scenery ${Q[t.sc]}, technical ${Q[t.te]}</dd><dt>Ride time</dt><dd>${rt(t)}</dd>${t.rank?`<dt>Rider ranking</dt><dd>${t.rank} of ${t.of||138} in ${t.of?'Wisconsin':'Minnesota'}</dd>`:''}${t.hrs?`<dt>Hours</dt><dd>${t.hrs}</dd>`:''}${t.fee?`<dt>Cost</dt><dd>${t.fee}</dd>`:''}<dt>Trailhead</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t.ad)}">${t.ad}</a></dd></dl><div class="lnk">${t.l.map(([a,b])=>`<a href="${b}">${a}</a>`).join('')}</div></div></div>`;
+ return`<div class="det"><div><p>${t.d}</p><dl><dt>Verdict</dt><dd><span class="v ${t.v}">${V[t.v]}.</span> ${t.why}</dd>${latest(t)?.status?`<dt>Latest status</dt><dd>${ST[latest(t).status]}${latest(t).tags?', '+esc(latest(t).tags):''}. Updated ${day(latest(t))}, from ${esc(latest(t).source)}. ${esc(latest(t).note)}</dd>`:''}${strip(t)?`<dt>${s.day?dayName(s.day):'Next hours'}</dt><dd>${sky(t).x}${strip(t)}</dd>`:''}<dt>Winter</dt><dd>${t.wn}</dd><dt>Difficulty</dt><dd>${lvl(t)}</dd><dt>Ride feel</dt><dd>Flow ${Q[t.f]}, scenery ${Q[t.sc]}, technical ${Q[t.te]}</dd><dt>Ride time</dt><dd>${rt(t)}</dd>${t.rank?`<dt>Rider ranking</dt><dd>${t.rank} of ${t.of||138} in ${t.of?'Wisconsin':'Minnesota'}</dd>`:''}${t.hrs?`<dt>Hours</dt><dd>${t.hrs}</dd>`:''}${t.fee?`<dt>Cost</dt><dd>${t.fee}</dd>`:''}<dt>Trailhead</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t.ad)}">${t.ad}</a></dd></dl><div class="lnk">${t.l.map(([a,b])=>`<a href="${b}">${a}</a>`).join('')}</div></div></div>`;
 }
-const cols=[['n','Trail'],['v','Today'],['mi','Drive, mi'],['len','Length, mi'],['f','Flow'],['sc','Scenery'],['te','Technical'],['w','Winter'],['rank','Rider rank']];
+const cols=[['n','Trail'],['v','Verdict'],['mi','Drive, mi'],['len','Length, mi'],['f','Flow'],['sc','Scenery'],['te','Technical'],['w','Winter'],['rank','Rider rank']];
 let ts=null;
 function draw(){
- const a=shown();
+ const dd=dayList();if(s.day&&!dd.includes(s.day))s.day='';
+ const a=shown();$('dayw').hidden=s.cond!=='now'||!dd.length;$('day').innerHTML=['',...dd].map((d,i)=>`<button data-d="${d}" aria-pressed="${d===s.day}">${!d?'Today':i===1?'Tomorrow':noon(d).toLocaleDateString('en-US',{weekday:'short',day:'numeric'}).replace(/^(\d+) (\w+)$/,'$2 $1')}</button>`).join('');
  $('conds').innerHTML=Object.entries(C).map(([k,v])=>`<button data-c="${k}" aria-pressed="${k===s.cond}">${v[0]}</button>`).join('');
  $('tip').textContent=C[s.cond][1];
  for(const[i,o]of[['trip',TR],['feel',FE]])$(i).innerHTML=Object.entries(o).map(([k,v])=>`<button data-c="${k}" aria-pressed="${k===s[i]}">${v}</button>`).join('');
  const dl=$('dist'),nr=s.trip!=='far';dl.min=nr?5:50;dl.max=nr?50:150;dl.step=nr?5:10;dl.value=nr?s.near:s.far;dl.disabled=s.trip==='all';$('distl').textContent=s.trip==='all'?'Any distance':(nr?'Normal ride: up to ':'Day trip: up to ')+dl.value+' miles';
- for(const k of['q','time','lev','win','sort'])if($(k).value!==String(s[k]))$(k).value=s[k];$('home').value=H[s.home]?s.home:DT;$('newo').checked=s.newo;$('newl').hidden=!mine;if(made)$('est').textContent='Status and melting are estimates, so check with the trail crew before you drive. Last refreshed '+new Date(made*1e3).toLocaleString('en-US',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'})+'.';$('dark').checked=s.dark;
+ for(const k of['q','time','lev','win','sort'])if($(k).value!==String(s[k]))$(k).value=s[k];$('home').value=H[s.home]?s.home:DT;$('newo').checked=s.newo;$('newl').hidden=!mine;const at=n=>new Date(n*1e3).toLocaleString('en-US',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'});$('est').textContent=(s.cond==='now'&&s.day?'This is a forecast for '+dayLong(s.day)+'. Crew reports describe the trails now, not that day, so look again before you drive.':'Status and melting are estimates, so check with the trail crew before you drive.')+(made?' Crew reports refreshed '+at(made)+'.':'')+(fresh()?' Forecast refreshed '+at(wx.made)+'.':'');$('dark').checked=s.dark;
  const best=[...a].sort((x,y)=>y.pts-x.pts).filter(t=>t.v==='go'||t.v==='part').slice(0,3);
  $('ph').textContent=best.length?'Best bets':s.cond==='thaw'?'Rest day for singletrack':'No sure things';
  $('picks').innerHTML=best.length?best.map(t=>`<button class="pick" data-id="${t.id}"><b>${t.n}</b><span>${t.v==='part'?'Partly open. ':''}${t.big?'A rare big trip. ':''}${t.c}, about a ${Math.round(t.mi)} mile drive, ${L(t)}. ${t.why}</span></button>`).join(''):`<p style="color:var(--onm)">${s.cond==='thaw'?'Paved and gravel trails are the kinder choice until it freezes again.':'Nothing that matches is a clear yes. Open a trail below to see what to check, or widen the filters.'}</p>`;
- const nw=new Date(),md=(nw.getMonth()+1)*100+nw.getDate();$('ton').hidden=!(s.cond==='now'&&s.trip!=='far'&&[5,6,0].includes(nw.getDay())&&(md>=1201||md<=331)&&!(md>=205&&md<=207)&&!(md>=219&&md<=221)&&nw.getHours()<21);$('ton').textContent='Tonight: Wirth opens its snowmaking ski trails to fat bikes from 6 to 9 pm with a $20 day pass, if enough of the loop is open. Check Loppet conditions first.';
- const w1=s.cond==='now'&&(best[0]||a[0]);$('wxb').innerHTML=w1&&strip(w1)?`<p style="font-weight:600;margin-top:18px">Next hours at ${w1.n}</p>${strip(w1)}<p style="color:var(--onm)">Orange hours are likely soft or wet.</p>`:'';
+ const nw=s.day?noon(s.day):new Date(),md=(nw.getMonth()+1)*100+nw.getDate();$('ton').hidden=!(s.cond==='now'&&s.trip!=='far'&&[5,6,0].includes(nw.getDay())&&(md>=1201||md<=331)&&!(md>=205&&md<=207)&&!(md>=219&&md<=221)&&nw.getHours()<21);$('ton').textContent=(s.day?dayName(s.day)+' evening':'Tonight')+': Wirth opens its snowmaking ski trails to fat bikes from 6 to 9 pm with a $20 day pass, if enough of the loop is open. Check Loppet conditions first.';
+ const w1=s.cond==='now'&&(best[0]||a[0]);$('wxb').innerHTML=w1&&strip(w1)?`<p style="font-weight:600;margin-top:18px">${s.day?dayName(s.day):'Next hours'} at ${w1.n}</p>${strip(w1)}<p style="color:var(--onm)">Orange hours are likely soft or wet.</p>`:'';
  map(a);
  const nx=s.trip==='all'?[]:every().filter(t=>match(t)&&!(t.big&&s.trip==='far')&&t.mi>(s.trip==='near'?s.near:s.far)).sort((x,y)=>x.mi-y.mi);
  $('count').textContent=a.length+' of '+T.length+' trails'+(nx.length?'. Just past your limit: '+nx.slice(0,2).map(t=>t.n+' at '+Math.round(t.mi)+' miles').join(' and ')+'.':'');
@@ -248,6 +272,7 @@ function show(id){
 }
 const go=id=>{if(location.hash==='#'+id)show(id);else location.hash=id};
 const homes=()=>{$('home').innerHTML=Object.keys(H).map(k=>`<option>${k}</option>`).join('')};homes();
+$('day').onclick=e=>{const d=e.target.dataset.d;if(d!==undefined){s.day=d;draw();$('day').querySelector(`[data-d="${d}"]`)?.focus()}};
 $('conds').onclick=e=>{const c=e.target.dataset.c;if(c){s.cond=c;draw();$('conds').querySelector(`[data-c=${c}]`).focus()}};
 for(const i of['trip','feel'])$(i).onclick=e=>{const c=e.target.dataset.c;if(c){s[i]=c;draw();$(i).querySelector(`[data-c=${c}]`).focus()}};
 $('dist').addEventListener('input',e=>{s[s.trip==='far'?'far':'near']=+e.target.value;draw()});
@@ -265,11 +290,24 @@ $('list').addEventListener('input',e=>{const f=e.target.closest('form');if(f&&e.
 const say=(id,m)=>{const p=$('r-'+id)?.querySelector('[role=status]');if(p)p.textContent=m};
 const redraw=()=>{if(document.activeElement?.closest?.('.log')&&/TEXTAREA|SELECT/.test(document.activeElement.tagName))return;draw()};
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
-const h=window.claude?.hot;h?.snapshot?.(()=>({draft,open}));
-const start=d=>{if(d?.draft)draft=d.draft;if(d?.open)open=d.open;draw();if(location.hash)show(location.hash.slice(1))};
+const h=window.claude?.hot;h?.snapshot?.(()=>({draft,open,day:s.day}));
+const start=d=>{if(d?.draft)draft=d.draft;if(d?.open)open=d.open;if(d?.day)s.day=d.day;draw();if(location.hash)show(location.hash.slice(1))};
 h?.ready?h.ready(start):start(h?.data);
 const ro=new ResizeObserver(()=>map(shown()));ro.observe($('map').parentNode);
-fetch('weather.json').then(x=>x.ok?x.json():null).then(x=>{if(x?.t){wx=x;redraw()}}).catch(()=>{});
+/* The forecast: weather.json first, then straight from the National Weather Service, on opening and hourly. claude.ai pages can't reach other sites, so there the file is all there is. Rows match weather.py. */
+const row=h=>[Date.parse(h.startTime)/1e3,h.temperature,h.isDaytime&&/Sunny|Clear/.test(h.shortForecast)?1:0,/Rain|Drizzle|Shower|Thunder|Sleet/.test(h.shortForecast)&&!/Snow Shower/.test(h.shortForecast)?h.probabilityOfPrecipitation?.value||0:0,/Snow/.test(h.shortForecast)?1:0];
+let last=0,seen=hour0();
+async function live(){
+ if(/claude/.test(location.hostname)||!wx?.g||Date.now()-last<33e5)return;last=Date.now();
+ const old=!fresh(),q=[...T].sort((a,b)=>geo(a).mi-geo(b).mi).filter(t=>wx.g[t.id]),got={};
+ const one=async()=>{let t;while(t=q.shift())for(let k=0;k<2&&!got[t.id];k++)try{const x=await fetch(wx.g[t.id]);if(!x.ok)throw 0;const n=(await x.json()).properties.periods.map(row);if(n.length)got[t.id]=[...(wx.t[t.id]||[]).filter(h=>h[0]>=Date.now()/1e3-108e3&&h[0]<n[0][0]),...n]}catch{await new Promise(r=>setTimeout(r,800))}};
+ await Promise.all([1,2,3,4,5,6].map(one));
+ const n=Object.keys(got).length;if(n<T.length*.8){last=Date.now()-3e6;if(!n||old)return}
+ wx={...wx,t:old?got:{...wx.t,...got},made:n<T.length*.8?wx.made:Date.now()/1e3};redraw();
+}
+const tick=()=>{if(hour0()!==seen){seen=hour0();if(s.day&&s.day<=today())s.day='';redraw()}live()};
+setInterval(tick,6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+fetch('weather.json').then(x=>x.ok?x.json():null).then(x=>{if(x?.t){wx=x;redraw();live()}}).catch(()=>{});
 fetch('status.json').then(x=>x.ok?x.json():null).then(x=>{if(x?.t){auto=x.t;made=x.made;redraw()}}).catch(()=>{});
 }
 </script></body></html>
