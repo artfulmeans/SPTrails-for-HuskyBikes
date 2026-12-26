@@ -1,0 +1,194 @@
+{
+ "made": 1798298533,
+ "t": {
+  "highland-park": {
+   "status": "open",
+   "tags": "groomed, soft",
+   "at": "2026-12-24T18:00:00Z",
+   "note": "Riding very well. The golf course section is less fun.",
+   "source": "Trailbot"
+  },
+  "cuyuna": {
+   "status": "open",
+   "tags": "groomed",
+   "at": "2026-12-26T18:00:00Z",
+   "note": "Yawkey, Sagamore, both Draglines and the connectors are groomed. Galloping Goose is next. Ride only the winter grooming trails, and turn around if you leave ruts.",
+   "source": "Trailbot"
+  },
+  "west-lake-marion": {
+   "status": "open",
+   "tags": "",
+   "at": "2026-12-23T18:00:00Z",
+   "note": "",
+   "source": "Trailbot"
+  },
+  "woolly": {
+   "status": "open",
+   "tags": "",
+   "at": "2026-12-20T18:00:00Z",
+   "note": "Ride only when frozen.",
+   "source": "Trailbot"
+  },
+  "lowes-creek": {
+   "status": "open",
+   "tags": "groomed, soft",
+   "at": "2026-12-25T18:00:00Z",
+   "note": "Groomed twice after the first big snow and still firming up.",
+   "source": "Trailbot"
+  },
+  "kiwanis": {
+   "status": "open",
+   "tags": "groomed",
+   "at": "2026-12-25T18:00:00Z",
+   "note": "Snow is set up and ready.",
+   "source": "Trailbot"
+  },
+  "sechler": {
+   "status": "open",
+   "tags": "crunchy, powder",
+   "at": "2026-12-16T18:00:00Z",
+   "note": "Light snow cover. The river was rising, so crossings may be tricky.",
+   "source": "Trailbot"
+  },
+  "whitetail-ridge": {
+   "status": "open",
+   "tags": "",
+   "at": "2026-11-08T18:00:00Z",
+   "note": "Watch for slippery spots.",
+   "source": "Trailbot"
+  },
+  "kinnickinnic": {
+   "status": "caution",
+   "tags": "packing in",
+   "at": "2026-12-26T18:00:00Z",
+   "note": "Not groomed, but riders are packing it in. Stay off whenever it is above freezing, which is expected this week.",
+   "source": "Trailbot"
+  },
+  "willow-river": {
+   "status": "caution",
+   "tags": "packing in",
+   "at": "2026-12-26T18:00:00Z",
+   "note": "Not groomed, but riders are packing it in. Stay off whenever it is above freezing, which is expected this week.",
+   "source": "Trailbot"
+  },
+  "battle-creek": {
+   "status": "partial",
+   "tags": "not groomed",
+   "at": "2026-12-24T18:00:00Z",
+   "note": "Fat bikes only where trails do not cross the Nordic ski trails: Overlook, Jesus Saves, North Rim and Dingo.",
+   "source": "Trailbot"
+  },
+  "bertram": {
+   "status": "open",
+   "tags": "fresh snow",
+   "at": "2026-12-23T18:00:00Z",
+   "note": "Rideable with low pressure, but hard going until packed.",
+   "source": "Trailbot"
+  },
+  "braemar": {
+   "status": "season",
+   "tags": "",
+   "at": "2026-12-23T18:00:00Z",
+   "note": "",
+   "source": "Trailbot"
+  },
+  "carver-lake": {
+   "status": "caution",
+   "tags": "fast",
+   "at": "2026-12-26T18:00:00Z",
+   "note": "Riding fast and in very good shape. Stay off above freezing.",
+   "source": "Trailbot"
+  },
+  "elm-creek": {
+   "status": "closed",
+   "tags": "icy",
+   "at": "2026-12-26T12:38:00Z",
+   "note": "Three Rivers lists it closed. The trail crew reported a lot of ice on December 22.",
+   "source": "Three Rivers and Trailbot"
+  },
+  "hillside": {
+   "status": "open",
+   "tags": "powder",
+   "at": "2026-12-24T18:00:00Z",
+   "note": "Fresh snow, ready for fat bikes.",
+   "source": "Trailbot"
+  },
+  "lake-rebecca": {
+   "status": "open",
+   "tags": "loose, soft",
+   "at": "2026-12-24T18:00:00Z",
+   "note": "About three inches of new snow and riding well.",
+   "source": "Trailbot"
+  },
+  "lebanon-hills": {
+   "status": "open",
+   "tags": "fresh snow",
+   "at": "2026-12-24T18:00:00Z",
+   "note": "About six inches of new snow to pack in. The north and west side of the blue trail is closed for restoration.",
+   "source": "Trailbot"
+  },
+  "lone-lake": {
+   "status": "open",
+   "tags": "soft",
+   "at": "2026-12-24T18:00:00Z",
+   "note": "Rideable at low pressure on a snowshoe-packed base.",
+   "source": "Trailbot"
+  },
+  "river-bottoms": {
+   "status": "open",
+   "tags": "",
+   "at": "2026-08-22T17:00:00Z",
+   "note": "",
+   "source": "Trailbot"
+  },
+  "monarch": {
+   "status": "open",
+   "tags": "soft, powder",
+   "at": "2026-12-24T18:00:00Z",
+   "note": "",
+   "source": "Trailbot"
+  },
+  "murphy-hanrehan": {
+   "status": "open",
+   "tags": "packed",
+   "at": "2026-12-25T18:00:00Z",
+   "note": "About three inches of settled snow, packing in very well for fat bikes.",
+   "source": "Trailbot"
+  },
+  "rice-creek": {
+   "status": "caution",
+   "tags": "",
+   "at": "2026-12-19T18:00:00Z",
+   "note": "Thawing by day. Best at night or early morning.",
+   "source": "Trailbot"
+  },
+  "salem-hills": {
+   "status": "open",
+   "tags": "",
+   "at": "2026-08-02T17:00:00Z",
+   "note": "",
+   "source": "Trailbot"
+  },
+  "sunfish-lake": {
+   "status": "open",
+   "tags": "icy",
+   "at": "2026-12-13T18:00:00Z",
+   "note": "",
+   "source": "Trailbot"
+  },
+  "terrace-oaks": {
+   "status": "season",
+   "tags": "",
+   "at": "2026-12-04T18:00:00Z",
+   "note": "",
+   "source": "Trailbot"
+  },
+  "theodore-wirth": {
+   "status": "open",
+   "tags": "loose, powder",
+   "at": "2026-12-24T18:00:00Z",
+   "note": "Fully open and being packed in by riders. On the Loppet side, Conundrum and 45 North are open and Area 36 is closed for the season.",
+   "source": "Trailbot"
+  }
+ }
+}

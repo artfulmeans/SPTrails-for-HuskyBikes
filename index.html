@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Dora trail explorer</title>
+<meta name="description" content="Where to ride a fat bike around Saint Paul, Minnesota: 29 trails ranked by crew reports, melting and the hourly forecast."><meta property="og:title" content="Where to ride Dora"><meta property="og:description" content="29 trails around Saint Paul ranked by crew reports, melting and the hourly forecast."><meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1317);--ink:light-dark(#14181c,#e9edf1);--mut:light-dark(#4f5a64,#a6b0ba);--line:light-dark(#cfd6dd,#2d353d);--soft:light-dark(#eef2f6,#1a2026);
+--band:light-dark(#0d4fa3,#0a2f63);--on:#fff;--onm:#cfe1f8;--ring:#ffffff55;--link:light-dark(#0d56b3,#7dbdff);--org:#ff9a4d;--go:light-dark(#0d56b3,#7dbdff);--chk:light-dark(#9a4a00,#ffb070);--no:light-dark(#5b6670,#97a2ac)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;font-weight:700}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:30px}h3{font-size:22px}
+p{margin:0}a{color:var(--link)}
+.band{background:var(--band);color:var(--on)}
+.in{max-width:1240px;margin:auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.conds{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.conds button{min-height:44px;padding:8px 16px;border:1.5px solid #ffffff88;background:none;color:#fff;border-radius:22px;font-weight:600}
+.conds button[aria-pressed=true]{background:#fff;color:#0a3f85;border-color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:18px}
+.segs{display:flex;flex-wrap:wrap;gap:18px 36px;margin-top:20px}.segs p{font-weight:600}
+.tip{color:var(--onm);max-width:65ch;margin-top:12px}
+svg{display:block;width:100%;height:auto}
+svg .d{cursor:pointer}
+.pick{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid #ffffff44;color:#fff;padding:14px 0}
+.pick b{display:block;font:700 26px/1.1 "Barlow Condensed",Barlow,sans-serif}
+.pick span{color:var(--onm)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;align-items:end}
+label{display:block;font-weight:600;font-size:14px}
+select,input[type=search],textarea{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px;font-weight:400}
+input[type=range]{display:block;width:100%;height:44px;margin-top:4px;accent-color:#1468c8}
+.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-size:16px;font-weight:500}.ck input{width:20px;height:20px;accent-color:#1468c8}
+.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin:26px 0 6px}
+.btn{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-weight:600}
+.btn[aria-pressed=true],.btn.p{background:#0d56b3;border-color:#0d56b3;color:#fff}
+.row{border-top:1px solid var(--line)}
+.hd{display:grid;grid-template-columns:34px minmax(0,1.6fr) minmax(0,1.5fr) 112px;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:14px 0}
+.hd:hover{background:var(--soft)}
+.n{font:700 24px/1 "Barlow Condensed",Barlow,sans-serif;color:var(--mut)}
+.hd b{display:block;font:700 22px/1.15 "Barlow Condensed",Barlow,sans-serif}.mut{color:var(--mut)}
+.v{font-weight:600}.go{color:var(--go)}.check,.part{color:var(--chk)}.skip{color:var(--no)}
+.det{padding:4px 0 28px 46px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+.det p{margin:0 0 12px;max-width:66ch}
+dl{margin:0 0 14px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 12px}dt{color:var(--mut)}dd{margin:0}
+.hrs{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:2px;margin:8px 0;max-width:560px}.hrs span{text-align:center;font-size:13px;line-height:1.3}.hrs i{display:block;font-style:normal;height:18px;white-space:nowrap}.hrs b{display:block;font-weight:600;padding:6px 0;background:#cfe3fb;color:#0a2f63}.hrs .sf b{background:#ff9a4d;color:#2b1200}@media(max-width:560px){dd .hrs{grid-template-columns:repeat(9,minmax(0,1fr))}dd .hrs span:nth-child(n+10){display:none}}
+.log{background:var(--soft);padding:16px;border-radius:8px;align-self:start;display:grid;gap:12px}
+.lnk{display:flex;flex-wrap:wrap;gap:4px 18px}.lnk a{padding:6px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:10px 12px 10px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}thead th{border:0}
+th button{background:none;border:0;padding:8px 0;font-weight:600;text-align:left}td.name{font-weight:600}
+.empty{padding:28px 0;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+@media(max-width:760px){.top,.det{grid-template-columns:minmax(0,1fr)}.det{padding-left:0}.hd{grid-template-columns:28px minmax(0,1fr) 92px}.hd .m{grid-column:2/4;grid-row:2;margin-top:-8px}.scroll table{min-width:640px;font-size:14px}.scroll .name{position:sticky;left:0;background:var(--bg)}}
+</style></head><body>
+<div class="band"><div class="in">
+<h1>Where to ride Dora</h1>
+<p style="margin-top:14px;font-weight:600" id="cl">What are the trails like?</p>
+<div class="conds" id="conds" role="group" aria-labelledby="cl"></div>
+<p class="tip" id="tip"></p><p class="tip" id="est">Status and melting are estimates, so check with the trail crew before you drive.</p>
+<div class="segs"><div><p id="tl">How far?</p><div class="conds" id="trip" role="group" aria-labelledby="tl"></div></div><div><p id="fl">What kind of ride?</p><div class="conds" id="feel" role="group" aria-labelledby="fl"></div></div></div>
+<div class="top"><div><svg id="map" role="group" aria-label="Trails by direction and distance from your start"></svg><p class="tip" style="text-align:center;margin-inline:auto">Solid white is a good bet, white with an orange edge is partly open, orange means check first, faint means skip.</p></div>
+<div><h2 id="ph">Best bets</h2><div id="picks" style="margin-top:12px"></div><div id="wxb"></div><p class="tip" id="ton" hidden></p></div></div>
+</div></div>
+<main class="in">
+<div class="filters">
+<label for="q">Search<input id="q" type="search" placeholder="Trail or town"></label>
+<label for="home">Start from<select id="home"></select></label>
+<label for="dist"><span id="distl"></span><input id="dist" type="range" min="5" max="50" step="5"></label>
+<label for="time">Ride time<select id="time"><option value="0">Any length</option><option value="1.2">A bit over an hour</option><option value="2">A couple of hours</option><option value="5">4 to 6 hours</option></select></label>
+<label for="lev">Has trail rated<select id="lev"><option value="">Any difficulty</option><option value="E">Green (easy)</option><option value="I">Blue (intermediate)</option><option value="A">Black (advanced)</option></select></label>
+<label for="win">Winter riding<select id="win"><option value="0">Any</option><option value="3">Groomed for fat bikes</option><option value="2">Groomed or allowed</option></select></label>
+<label for="sort">Sort by<select id="sort"><option value="fit">Best for these conditions</option><option value="mi">Closest</option><option value="len">Longest</option><option value="rank">Rider ranking</option></select></label>
+<label class="ck" for="newo" id="newl" hidden><input id="newo" type="checkbox">Only trails I haven't ridden</label>
+<label class="ck" for="dark"><input id="dark" type="checkbox">Open after dark</label>
+</div>
+<div class="bar"><p id="count" aria-live="polite" style="font-weight:600"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="vl">List</button><button class="btn" id="vt">Compare</button><button class="btn" id="reset">Reset filters</button></div></div>
+<div id="list"></div><div id="table" class="scroll" hidden></div>
+<p class="mut" style="margin-top:28px;max-width:75ch">Drive miles are estimates: straight-line distance plus about a quarter, less on long trips. Ride times assume 6 mph, so soft snow will take longer. Flow, scenery and technical ratings are Claude's read of trail descriptions and rider reviews. Trail reports are refreshed each morning and midday from <a href="https://trailbot.com/trails/morc">Trailbot</a> and the Three Rivers Park District, with the crew's own update date. Reports older than five days show as check first. Hourly weather is the National Weather Service forecast, also fetched each morning and midday. The page treats an hour as soft at 34° or above, at 32° or above in sun, or when rain is likely, so it is an estimate and shaded trails may hold up longer. Conditions change fast, so look again before you drive. Rider ranking is Singletracks' order within each state, which covers 138 Minnesota and 391 Wisconsin trails. Trail facts gathered December 25, 2026.</p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const M='https://www.morcmtb.org/',S='https://www.singletracks.com/bike-trails/',R='https://www.threeriversparks.org/location/',MT=['Minnesota Trails guide','https://mntrails.com/project/minneapolis-saint-paul-metro-mountain-bike-trails/'],TRW='Groomed for winter riding. The park district asks for low tire pressure and riding only below freezing.';
+/* w: 3 groomed for fat bikes, 2 winter riding allowed but not confirmed groomed, 1 not confirmed, 0 told to stay off snow. To add a parameter: add a field here, a control above, and a test in shown(). */
+const T=[
+{id:'lebanon-hills',f:2,sc:2,te:3,n:'Lebanon Hills',c:'Eagan',la:44.782,lo:-93.188,len:12,lv:'EIA',w:3,rank:3,hrs:'5 am to 10 pm',ad:'4801 Johnny Cake Ridge Rd, Eagan, MN 55122',d:'One-way, bike-only singletrack that runs from easy flow loops to rock gardens and log drops. The strongest all-round system close to Saint Paul.',wn:'Listed as groomed for fat bikes, though the crew said bikes and snowshoes would do the packing after the December 24 snow. Hills can ice up. Parts of the blue trail are blocked by restoration work.',fee:'No entrance fee',l:[['MORC',M+'lebanon-hills'],['County conditions','https://dakotacountymn.gov/parks/parks-trails/trail-conditions'],['Rider reviews',S+'lebanon-hills.html']]},
+{id:'river-bottoms',f:2,sc:3,te:0,n:'Minnesota River Bottoms',c:'Bloomington',la:44.802,lo:-93.288,len:11,lv:'E',w:2,flat:1,rank:42,ad:'11115 Lyndale Ave S, Bloomington, MN 55420',d:'Flat, natural river-bottom trail and a long-time fat bike gathering place. A loop of about 12 miles is a beautiful ride.',wn:'Open to bikes all year. I found no regular grooming schedule. Stay off after floods or heavy rain, and treat river and creek ice as unsafe.',l:[['MORC',M+'minnesota-river-trail'],['Refuge bike rules','https://www.fws.gov/refuge/minnesota-valley/visit-us/activities/biking'],['Rider reviews',S+'minnesota-river-bottoms.html']]},
+{id:'carver-lake',f:3,sc:1,te:2,n:'Carver Lake Park',c:'Woodbury',la:44.905,lo:-92.98,len:5.5,lv:'IA',w:3,hrs:'6 am to 10 pm',ad:'3175 Century Ave S, Woodbury, MN 55125',d:'Old-school singletrack that flows, with many optional skinnies, rollers and drops. Short and close, so it suits laps after work.',wn:'Open to fat bikes on snow. The trail crew runs a groomer. Stay off above freezing.',l:[['MORC',M+'carver-lake'],['City page','https://www.woodburymn.gov/447/Carver-Lake-Off-Road-Cycling-Trail'],['Rider reviews',S+'carver-lake/']]},
+{id:'theodore-wirth',f:2,sc:1,te:3,n:'Theodore Wirth',c:'Minneapolis',la:44.991,lo:-93.325,len:7,lv:'IA',w:2,ad:'1221 Theodore Wirth Pkwy, Minneapolis, MN 55422',d:'Five MORC segments plus three Loppet trails, from tight and technical to bermed flow. Sustained climbs make it harder for beginners.',wn:'New snow is packed in by riders and snowshoers. On Friday, Saturday and Sunday nights from 6 to 9 pm, fat bikes over 3.7 inches and under 10 psi may also ride the snowmaking ski trails. Not on February 5 to 7 or 19 to 21.',fee:'Singletrack needs no pass. Ski trail nights need an All-Access pass, $20 a day',l:[['MORC',M+'theodore-wirth'],['Loppet fat bike rules','https://loppet.org/Experiences/fat-tire-biking/'],['Passes','https://loppet.org/ski-trail-passes/']]},
+{id:'sunfish-lake',f:3,sc:1,te:2,n:'Sunfish Lake Park',c:'Lake Elmo',la:44.998,lo:-92.905,len:4,lv:'EIA',w:3,rank:121,ad:'3554 Kelvin Ave N, Lake Elmo, MN 55042',d:'Smooth wooded loops with good berms. The blue and black trails add tight switchbacks, punchy climbs and optional gaps and skinnies.',wn:'Listed as groomed for fat bikes by one guide. The trail group does not state a schedule.',l:[['MORC',M+'sunfish-lake-park'],['Rider reviews',S+'sunfish-lake/'],MT]},
+{id:'murphy-hanrehan',f:3,sc:2,te:2,n:'Murphy-Hanrehan',c:'Savage',la:44.724,lo:-93.349,len:10,lv:'EIA',w:3,rank:14,hrs:'5 am to 10 pm',ad:'15501 Murphy Lake Rd, Savage, MN 55378',d:'Stacked loops: an easy prairie loop, an intermediate loop, then six harder miles with rocks, roots and real climbs.',wn:TRW,l:[['MORC',M+'trails-template-page-1'],['Park page',R+'murphy-hanrehan-singletrack-trail'],['Rider reviews',S+'murphy-hanrehan/']]},
+{id:'elm-creek',f:3,sc:1,te:2,n:'Elm Creek',c:'Champlin',la:45.17,lo:-93.41,len:12.7,lv:'EIA',w:3,hrs:'5 am to 10 pm',ad:'1688 W Hayden Lake Rd, Champlin, MN 55316',d:'Smooth trail through tight trees and prairie: 2.2 easy miles, 8.1 intermediate and 2.4 advanced.',wn:TRW,l:[['MORC',M+'elm-creek'],['Park page','https://www.threeriversparks.org/node/249']]},
+{id:'monarch',f:2,sc:2,te:3,n:'Monarch',c:'Waconia',la:44.884,lo:-93.714,len:14.5,lv:'EIA',w:3,rank:77,hrs:'5 am to 10 pm',ad:'6920 Springview Dr, Waconia, MN 55387',d:'Five loops of newer trail in Carver Park Reserve, from wide beginner tread to rock, bridges, steep drops and long climbs.',wn:TRW+' A local TV story says grooming happens a couple of times a week.',l:[['MORC',M+'monarch'],['Park page',R+'monarch-singletrack-trail'],['Rider reviews',S+'monarch/']]},
+{id:'lone-lake',f:3,sc:2,te:2,n:'Lone Lake Park',c:'Minnetonka',la:44.9,lo:-93.427,len:5,lv:'IA',w:2,rank:35,ad:'Lone Lake Park, Rowland Rd, Minnetonka, MN',d:'Steep glacial hills with more climbing per mile than any other west metro trail, and a flowing descent as payback.',wn:'Fat biking is allowed. Snowshoers help stomp down a base after storms, and Singletracks lists grooming.',l:[['MORC',M+'lone-lake-park'],['City page','https://minnetonkamn.gov/our-city/parks-and-trails/trails/lone-lake-park-mountain-bike-trail'],['Rider reviews','https://singletracks.com/bike-trails/lone-lake-park']]},
+{id:'west-lake-marion',f:3,sc:1,te:2,n:'West Lake Marion',c:'Lakeville',la:44.662,lo:-93.288,len:5,lv:'EIA',w:3,rank:26,hrs:'6 am to 10 pm',ad:'19720 Juno Trail, Lakeville, MN',d:'Stacked beginner, intermediate and advanced loops with switchbacks, berms and rollers. Ranked well for its size.',wn:'Listed as groomed for fat bikes by two guides. The city page does not mention winter.',l:[['City page','https://www.lakevillemn.gov/806/West-Lake-Marion-Mountain-Bike-Trail'],['Rider reviews',S+'west-lake-marion/']]},
+{id:'lake-rebecca',f:3,sc:3,te:1,n:'Lake Rebecca',c:'Rockford',la:45.07,lo:-93.75,len:13.3,lv:'EIA',w:3,hrs:'5 am to 10 pm',ad:'9831 Rebecca Park Trail, Rockford, MN 55373',d:'Long, mellow and mostly intermediate, with sweeping corners through woods and prairie.',wn:TRW,l:[['MORC',M+'lake-rebecca'],['Park page',R+'lake-rebecca-singletrack-trail']]},
+{id:'highland-park',f:1,sc:1,te:0,n:'Highland Park fat tire trail',c:'Saint Paul',la:44.917,lo:-93.165,len:null,lv:'',w:3,winter:1,ad:'1840 Edgcumbe Rd, Saint Paul, MN 55116',d:'A winter-only city trail built for fat bikes. Groomed right in the city, though Saint Paul does not publish its length or difficulty.',wn:'Opens only with enough snow to groom, and only when fully frozen. Tires 3.7 inches or wider at 8 psi or less. Wait overnight after grooming, and turn around if you sink an inch.',l:[['City page','https://www.stpaul.gov/departments/parks-and-recreation/activities-events/winter-activities/highland-fat-tire-bike-trail']]},
+{id:'fort-snelling',f:1,sc:2,te:0,n:'Fort Snelling State Park',c:'Saint Paul',la:44.867,lo:-93.187,len:10,lv:'E',w:2,flat:1,ad:'Fort Snelling State Park, Saint Paul, MN',d:'Easy riding on river flats. More of a winter wander than true singletrack.',wn:'Fat bikes are allowed on unpacked trails everywhere except Pike Island. Nothing is groomed for them. Stay off groomed ski trails.',fee:'I did not confirm the vehicle permit rules',l:[['DNR fat bike page','https://www.dnr.state.mn.us/biking/fatbike/index.html'],MT]},
+{id:'battle-creek',f:1,sc:2,te:3,n:'Battle Creek',c:'Saint Paul',la:44.937,lo:-93.012,len:10,lv:'EIA',w:2,rank:24,hrs:'5 am to 11 pm',ad:'75 Winthrop St S, Saint Paul, MN 55119',d:'Rugged city singletrack with steep climbs, tight switchbacks and ridge views, plus newer easy flow trail. Bring a map, since riders often report getting lost.',wn:'The trail crew allows fat bikes only in areas that do not cross the Nordic ski trails, such as Overlook, Jesus Saves, North Rim and Dingo. Not groomed. The county page tells riders to stay off snow-covered trails, so follow the signs.',l:[['MORC',M+'battle-creek'],['County rules','https://ramseycounty.us/node/9966'],['Trail map','https://www.trailforks.com/region/battle-creek-5538/'],['Rider reviews',S+'battlecreek-park/']]},
+{id:'salem-hills',f:3,sc:2,te:1,n:'Salem Hills',c:'Inver Grove Heights',la:44.875,lo:-93.055,len:4.4,lv:'E',w:1,rank:45,ad:'1642 Upper 55th St E, Inver Grove Heights, MN 55077',d:'Three mellow, flowing loops through woods and prairie, with an optional jump line. A good warm-up or easy evening.',wn:'I found winter fat bike photos but no rule or grooming information.',l:[['MORC',M+'salem-hills'],['Rider reviews',S+'salem-hills/']]},
+{id:'terrace-oaks',f:2,sc:1,te:2,n:'Terrace Oaks',c:'Burnsville',la:44.774,lo:-93.239,len:2.3,lv:'I',w:0,rank:52,ad:'Terrace Oaks East Park, Burnsville, MN',d:'A short, fast, rolling loop with tight spots, logs and roots. Pairs well with Lebanon Hills.',wn:'Closed for the season in early December 2026, until spring.',l:[['MORC',M+'terrace-oaks'],['Rider reviews',S+'terrace-oaks-east-park/']]},
+{id:'braemar',f:2,sc:1,te:2,n:'Braemar',c:'Edina',la:44.883,lo:-93.38,len:6.7,lv:'EIA',w:0,ad:'6353 John Harris Dr, Edina, MN 55439',d:'Four segments with berms, switchbacks and jump lines. The east loop is the hardest, with rock gardens.',wn:'The gates close for the winter and reopen in spring.',l:[['MORC',M+'braemar']]},
+{id:'rice-creek',f:2,sc:2,te:1,n:'Rice Creek Chain of Lakes',c:'Lino Lakes',la:45.16,lo:-93.11,len:3.5,lv:'E',w:1,ad:'700 Aqua Ln, Lino Lakes, MN 55014',d:'Two one-way, beginner-friendly loops with a few climbs and small jumps.',wn:'On the MN Bike Trail Navigator winter list, but I could not confirm the rules or grooming.',l:[['MORC',M+'rice-creek-chain-of-lakes-1']]},
+{id:'hillside',f:3,sc:1,te:2,n:'Hillside Park',c:'Elk River',la:45.31,lo:-93.56,len:7,lv:'IA',w:2,ad:'10801 181st Ave NW, Elk River, MN 55330',d:'Flowing trail with tabletops, rock rolls, steep roots and wooden features. Watch for sandy corners.',wn:'The crew welcomes fat bikes and snowshoes on snow. I found no grooming schedule.',l:[['MORC',M+'hillside-park']]},
+{id:'bertram',f:2,sc:3,te:3,n:'Bertram Chain of Lakes',c:'Monticello',la:45.27,lo:-93.86,len:18,lv:'EIA',w:2,ad:'1744 90th St NE, Monticello, MN 55362',d:'The longest system on this list. Two loops around lakes, with some of the most advanced optional features in the metro. A day trip.',wn:'Fat tires and snowshoes only once there is snow. Riders pack it in, so expect hard going after a storm.',l:[['MORC',M+M+'bertramchainoflakes']]},
+{id:'cuyuna',big:1,f:3,sc:3,te:3,n:'Cuyuna Lakes',c:'Crosby',la:46.48,lo:-93.97,len:50,lv:'EIA',w:3,ad:'Cuyuna Country State Recreation Area, Crosby, MN',d:'About 50 miles of flowing singletrack around turquoise mine lakes, with red dirt, birch and overlooks. Most of it is approachable, with harder climbs and descents when you want them. The best match for smooth, flowing riding, if you stretch the drive.',wn:'About 40 miles of packed winter trail. Tires must be at least 3.7 inches. Trails close right after grooming and usually reopen 12 to 24 hours later. Ride only the designated winter trails.',l:[['DNR trail page','https://www.dnr.state.mn.us/state-parks/cuyuna/mtn-biking.html'],['Winter guide','https://www.exploreminnesota.com/article/winter-fat-biking-cuyuna']]},
+{id:'red-wing',f:2,sc:3,te:2,n:'Memorial Park',c:'Red Wing',la:44.561,lo:-92.517,len:11,lv:'IA',w:1,rank:16,ad:'Memorial Park, Red Wing, MN',d:'Fast, flowing stretches mixed with tight turns and short steep climbs, plus views over the river valley.',wn:'I found no winter riding or grooming information.',l:[['Rider reviews','https://www.singletracks.com/bike-trails/memorial-park.html']]},
+{id:'lowes-creek',f:3,sc:2,te:1,n:'Lowes Creek',c:'Eau Claire, WI',la:44.74,lo:-91.48,len:10,lv:'EIA',w:3,rank:6,of:391,ad:'5238 S Lowes Creek Rd, Eau Claire, WI 54701',d:'Mostly flat, fast and flowing with little technical riding, plus a couple of creek crossings. Ranked sixth in Wisconsin. Busy on weekends.',wn:'Groomed by the trail crew. Fat bikes are welcome on all singletrack, with tires 3.5 inches or wider at 10 psi or less.',fee:'County park vehicle pass, $5 a day',l:[['State tourism page','https://www.travelwisconsin.com/outdoors/biking/lowes-creek-county-park'],['Rider reviews','https://www.singletracks.com/bike-trails/lowes-creek/']]},
+{id:'woolly',f:2,sc:2,te:3,n:'Woolly Trail',c:'St. Croix Falls, WI',la:45.404,lo:-92.626,len:8,lv:'EIA',w:3,rank:14,of:391,ad:'700 Lincoln Dr, St. Croix Falls, WI 54024',d:'Fast flow mixed with tight, twisty trail and rocky glacial sections. The Big Oak section is friendlier to beginners.',wn:'Singletracks lists fat bike grooming. I found no current schedule.',l:[['State tourism page','https://www.travelwisconsin.com/outdoors/biking/woolly-trail'],['Rider reviews','https://www.singletracks.com/bike-trails/woolly-mountain-bike-trail/']]},
+{id:'whitetail-ridge',f:3,sc:1,te:2,n:'Whitetail Ridge',c:'River Falls, WI',la:44.888,lo:-92.636,len:4.2,lv:'I',w:1,rank:27,of:391,ad:'Whitetail Ridge, River Falls, WI',d:'Steady climbs and switchbacks, then fast flowing descents with bridges, jumps and berms.',wn:'I could not confirm winter riding or grooming.',l:[['Rider reviews','https://www.singletracks.com/bike-trails/whitetail-ridge.html']]},
+{id:'kinnickinnic',f:1,sc:2,te:1,n:'Kinnickinnic State Park',c:'River Falls, WI',la:44.84,lo:-92.74,len:10,lv:'',w:2,ad:'Kinnickinnic State Park, River Falls, WI',d:'More than 10 miles of singletrack in a river state park, with a suggested 10 mile loop. I found little on how it rides, so treat the ratings as a guess.',wn:'Open for riding below freezing only. I found no grooming information.',fee:'A Wisconsin state park vehicle pass is required',l:[['Park bike page','https://dnr.wisconsin.gov/topic/parks/kinnickinnic/recreation/biking']]},
+{id:'willow-river',f:1,sc:2,te:2,n:'Willow River State Park',c:'Hudson, WI',la:45.02,lo:-92.68,len:6,lv:'EIA',w:2,ad:'Willow River State Park, Hudson, WI',d:'A network of short marked trails, mostly easy with a few intermediate and advanced ones. I found little on how it rides, so treat the ratings as a guess.',wn:'Open for riding below freezing only. I found no grooming information.',fee:'A Wisconsin state park vehicle pass is required',l:[['Park bike page','https://dnr.wisconsin.gov/topic/parks/willowriver/recreation/biking']]},
+{id:'kiwanis',f:2,sc:1,te:2,n:'Kiwanis',c:'Mankato',la:44.196,lo:-94.018,len:6,lv:'EIA',w:3,rank:12,ad:'Kiwanis Recreation Area, Mankato, MN',d:'Rolling, smooth and fast in places with some sand. A skills area, pump track and jump line sit alongside.',wn:'Groomed by the Mankato trail club.',l:[['Rider reviews','https://www.singletracks.com/bike-trails/kiwanis-mountain-bike-trail/']]},
+{id:'sechler',f:2,sc:1,te:1,n:'Sechler Park',c:'Northfield',la:44.454,lo:-93.167,len:3,lv:'EI',w:3,rank:68,ad:'Sechler Park, Northfield, MN',d:'A short, nearly flat out-and-back with a few optional technical features.',wn:'Singletracks lists fat bike grooming. I found no current schedule.',l:[['Rider reviews','https://singletracks.com/bike-trails/sechler-park']]}];
+const TB={'highland-park': 'highland-golf-course/highland-9-fat-bike-tire-trail', 'cuyuna': 'cuyuna-lakes-mtb/cuyuna-country-state-rec-area', 'west-lake-marion': 'lakeville-cycling-association/west-lake-marion', 'woolly': 'woolly-bike-club/woolly-trails', 'lowes-creek': 'corba/lowes-creek', 'kiwanis': 'mamb/kiwanis-recreation-area', 'sechler': 'croct/sechler-park', 'whitetail-ridge': 'korc/whitetail-ridge', 'kinnickinnic': 'wiki-mtb-club/kinnickinnic-state-park-trail', 'willow-river': 'wiki-mtb-club/willow-river-state-park', 'battle-creek': 'morc/battle-creek', 'bertram': 'morc/bertram-chain-of-lakes', 'braemar': 'morc/braemar-trails', 'carver-lake': 'morc/carver-lake-park', 'elm-creek': 'morc/elm-creek', 'hillside': 'morc/hillside-park', 'lake-rebecca': 'morc/lake-rebecca', 'lebanon-hills': 'morc/lebanon-hills', 'lone-lake': 'morc/lone-lake-park', 'river-bottoms': 'morc/minnesota-river-trail', 'monarch': 'morc/monarch-singletrack', 'murphy-hanrehan': 'morc/murphy-hanrehan', 'rice-creek': 'morc/rice-creek-chain-of-lakes', 'salem-hills': 'morc/salem-hills', 'sunfish-lake': 'morc/sunfish-lake-park', 'terrace-oaks': 'morc/terrace-oaks', 'theodore-wirth': 'morc/theodore-wirth-moca-morc-trails'};
+for(const t of T)if(TB[t.id])t.l.push(['Trailbot','https://trailbot.com/trails/'+TB[t.id]]);
+const C={now:['Latest reports','Ranked by what trail crews last reported and the weather over the next hours. Pick a condition instead to plan ahead.'],packed:['Frozen and packed','The best days. Drop your tire pressure and ride while it stays below freezing. Confirm the trail is open first.'],
+fresh:['Fresh snow','A newly groomed track needs a night to set up, so ungroomed river trails come first. If you leave a rut deeper than an inch, turn around.'],
+ice:['Icy','Flat trails come first. Dora\'s studded Dillingers help, but steep and off-camber singletrack can still bite.'],
+thaw:['Thawing or muddy','Give singletrack a rest above freezing. Ruts set hard and wreck the trail for everyone. Look for a colder morning.'],
+dirt:['Dry dirt','Grooming stops mattering, so this ranks by the kind of ride you pick.']};
+const DT='Downtown Saint Paul',H={[DT]:[44.954,-93.09]};
+const TR={near:'Normal ride',far:'Day trip',all:'Anywhere'},FE={gb:'Green and blue',flow:'Mostly green',blue:'Mostly blue',hard:'Work harder'};
+const D={cond:'now',home:DT,v:4,trip:'near',near:20,far:100,feel:'gb',time:'2',lev:'',win:'0',sort:'fit',newo:false,dark:false,q:'',view:'list'};
+let s={...D},open=null,rep={},auto={},ride={},db=null,mine=false,made=0,draft={};
+try{const o=JSON.parse(localStorage.getItem('dora-trails')||'{}');if(!(o.v>=3)){delete o.home;delete o.cond}if(!(o.v>=4))delete o.feel;Object.assign(s,o,{v:4})}catch{}
+delete s.dist;delete s.len;for(const[k,o]of[['cond',C],['trip',TR],['feel',FE]])if(!o[s[k]])s[k]=D[k];
+const save=()=>{try{localStorage.setItem('dora-trails',JSON.stringify(s))}catch{}};
+const LV={E:'green',I:'blue',A:'black'},lvl=t=>t.lv?[...t.lv].map(x=>LV[x]).join(', '):'not published';
+const W=['Closes for winter','Winter riding not confirmed','Winter riding allowed, grooming not confirmed','Groomed for fat bikes'];
+const V={go:'Good bet',part:'Partly open',check:'Check first',skip:'Skip it'};
+const geo=t=>{const[a,b]=H[s.home]||H[DT],y=(t.la-a)*69,x=(t.lo-b)*69*Math.cos(a*Math.PI/180);const m=Math.hypot(x,y);return{x,y,mi:m<40?m*1.25:50+(m-40)*1.1}};
+const days=r=>(Date.now()-new Date(r.at))/864e5;
+const ago=r=>{const d=Math.floor(days(r));return d<1?'today':d===1?'yesterday':d+' days ago'};
+const latest=t=>{const a=rep[t.id],b=auto[t.id];return!a?.status?b:!b?.status?a:new Date(a.at)>=new Date(b.at)?a:b};
+const night=t=>t.id==='theodore-wirth'||/to 1[01] pm/.test(t.hrs||'');
+const ST={open:'Open',partial:'Partly open',caution:'Freeze and thaw',closed:'Closed',season:'Closed for the season'};
+const day=r=>new Date(r.at).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+/* Weather: wx.t[id] rows are [time, temp F, sun, rain chance, snow]. An hour is soft at 34 F or more, at 32 F or more in sun, or with likely rain. */
+let wx=null;
+const fresh=()=>wx&&Date.now()/1e3-wx.made<108000;
+const hrs=t=>{if(!fresh())return[];const n=Date.now()/1e3-3600;return(wx.t[t.id]||[]).filter(h=>h[0]>n).slice(0,14)};
+const melts=t=>[10,11,0,1,2].includes(new Date().getMonth())&&!/dry/.test(latest(t)?.tags||'');
+const soft=(t,h)=>h[3]>=50||melts(t)&&(h[1]>=34||h[1]>=32&&!!h[2]);
+const hh=h=>new Date(h[0]*1e3).toLocaleTimeString('en-US',{hour:'numeric'}).toLowerCase();
+function sky(t){
+ const a=hrs(t);if(a.length<3)return null;
+ const f=a.map(h=>soft(t,h)),need=Math.min(Math.ceil(+s.time||2),3),hi=Math.max(...a.map(h=>h[1])),wet=a.some(h=>h[3]>=50),k=f.indexOf(true),w=wet?'Rain or melting':'Melting';
+ const past=(wx.t[t.id]||[]).filter(h=>h[0]<a[0][0]&&h[0]>a[0][0]-64800),ice=!f[0]&&melts(t)&&past.some(h=>soft(t,h))?' Could be icy after earlier melting.':'';
+ if(k<0)return{v:'go',x:(melts(t)?'Forecast stays cold enough, high '+hi+'°.':'No rain likely, high '+hi+'°.')+ice,ice};
+ if(k>=need)return{v:'go',x:'Best before '+hh(a[k])+', then '+w.toLowerCase()+' is likely.'+ice,ice};
+ let n=-1;for(let i=k+1;i<a.length;i++)if(f.slice(i,i+need).every(x=>!x)&&i+need<=a.length){n=i;break}
+ const st=k===0?w+' likely now.':w+' likely from '+hh(a[k])+'.';
+ return n>0?{v:'check',x:st+' Better from about '+hh(a[n])+'.'}:{v:hi>=37||wet?'skip':'check',x:st+' No firm stretch in the next '+a.length+' hours.'};
+}
+const judge=t=>{const[v,why]=base(t);if(s.cond!=='now'||v==='skip')return[v,why];const k=sky(t);if(!k)return[v,why];/* Crews mark Freeze/Thaw when a trail is fine below freezing, so a cold forecast clears it. */if(v==='check'&&k.v==='go'&&latest(t)?.status==='caution'&&days(latest(t))<=5)return['go',k.x+' '+why];return[k.v==='skip'?'skip':k.v==='check'?'check':v,k.x+' '+why]};
+const strip=t=>{const a=hrs(t);return a.length<3?'':'<div class="hrs" role="img" aria-label="'+(sky(t)?.x||'')+'">'+a.map((h,i)=>`<span class="${soft(t,h)?'sf':''}"><i>${i%2?'':hh(h).replace(' ','').replace('m','')}</i><b>${h[1]}°</b></span>`).join('')+'</div>'};
+function base(t){
+ const c=s.cond;
+ if(c==='now'){
+  const r=latest(t);
+  if(!r?.status)return['check','No trail crew report found.'];
+  if(r.status==='season'&&days(r)<150)return['skip','Closed for the season.'];
+  if(r.status==='closed')return days(r)<=5?['skip','Reported closed '+ago(r)+'.']:['check','Last reported closed '+day(r)+'.'];
+  if(days(r)>5)return['check','No report since '+day(r)+'.'];
+  const g=r.tags?' '+r.tags[0].toUpperCase()+r.tags.slice(1)+'.':'';
+  return r.status==='open'?['go','Reported open '+ago(r)+'.'+esc(g)]:r.status==='partial'?['part','Reported '+ago(r)+'.'+(r.note?' '+esc(r.note):'')+(r.tags?' Surface: '+esc(r.tags)+'.':'')]:['check',ST[r.status]+', reported '+ago(r)+'.'+esc(g)];
+ }
+ if(c==='dirt')return t.winter?['skip','Runs only on winter snowpack.']:t.id==='river-bottoms'?['go','Fine when dry. Stay off after floods or heavy rain.']:['go','Open singletrack season.'];
+ if(c==='thaw')return['skip','Too soft above freezing.'];
+ if(t.w===0)return['skip','Closes for the winter.'];
+ if(t.id==='battle-creek'&&c!=='ice')return['part','On snow, fat bikes only in areas off the Nordic ski trails, such as Overlook, Jesus Saves, North Rim and Dingo. Not groomed.'];
+ if(t.w===1)return['check','Winter riding is not confirmed.'];
+ if(c==='packed')return t.w===3?['go','Listed as groomed for fat bikes.']:['go','Winter riding is allowed, and traffic packs it down.'];
+ if(c==='fresh')return t.flat?['go','Flat and fine without grooming.']:['check',t.w===3?'Wait for grooming, then let it set overnight.':'Not known to be groomed, so new snow may be deep.'];
+ return t.flat?['go','Flat, so ice is easier to manage.']:['check','Hills and corners will be slick.'];
+}
+const surf=t=>{if(s.cond==='now'&&sky(t)?.ice)return-8;const g=s.cond==='now'&&latest(t)?.tags||'';return(/(?<!not )groomed|(?<!un)packed/.test(g)?14:0)-(/icy/.test(g)?8:0)-(/powder|soft|loose/.test(g)?4:0)};
+const E=t=>t.lv.includes('E');
+const B=t=>t.lv.includes('I');
+/* gb gives easy (green) and intermediate (blue) riding the same 12 points each, so trails that have both lead. */
+const feel=t=>s.feel==='gb'?(E(t)?12:0)+(B(t)?12:0)+t.f*8+t.sc*6:s.feel==='flow'?t.f*12+t.sc*9+(E(t)?6:-t.te*6):s.feel==='blue'?(B(t)?24:0)+t.f*8+t.sc*5+Math.min(t.te,2)*4:t.te*16+t.sc*4+t.f*3;
+const laps=t=>+s.time&&t.len?Math.max(1,Math.ceil(+s.time*.75*6/t.len)):1;
+/* Normal rides: every drive mile costs 1.6 points, so close trails win. Day trips: distance barely counts, and scenery, flow, trail miles and rider rank decide. */
+const trip=t=>s.trip==='near'?-Math.min(t.mi*1.6,40):s.trip==='far'?t.sc*8+t.f*4+Math.min(t.len||0,30)*.8+(t.rank?(1-t.rank/(t.of||138))*8:0)-t.mi*.03:-Math.min(t.mi*.12,24);
+const score=t=>({go:200,part:190,check:100,skip:0}[t.v])+trip(t)+feel(t)+surf(t)+(s.cond==='dirt'?0:t.w*4)+(t.rank?(1-t.rank/(t.of||138))*10:4)-(t.len?Math.min(laps(t)-1,5)*5:12);
+const inTrip=t=>s.trip==='all'||(s.trip==='near'?t.mi<=s.near:t.mi>s.near&&(t.mi<=s.far||t.big));
+const match=t=>{const q=s.q.trim().toLowerCase();return(!s.lev||t.lv.includes(s.lev))&&t.w>=+s.win&&!(mine&&s.newo&&ridden(t))&&!(s.dark&&!night(t))&&(!q||(t.n+' '+t.c).toLowerCase().includes(q))};
+const every=()=>T.map(t=>{const g=geo(t),[v,why]=judge(t),o={...t,...g,v,why};o.pts=score(o);return o});
+const shown=()=>every().filter(t=>inTrip(t)&&match(t)).sort({fit:(a,b)=>b.pts-a.pts,mi:(a,b)=>a.mi-b.mi,len:(a,b)=>(b.len||0)-(a.len||0),rank:(a,b)=>(a.rank/(a.of||138)||9)-(b.rank/(b.of||138)||9)}[s.sort]);
+const ridden=t=>ride[t.id]?!!ride[t.id].ridden:mine&&t.id==='river-bottoms';
+const L=t=>t.len?t.len+' mi of trail':'length unknown';
+function map(a){
+ const w=$('map').clientWidth||500,h=Math.min(w*.86,520),R=h/2-16,mx=Math.max(10,...a.map(t=>t.mi))*1.04,k=d=>R*Math.sqrt(d/mx),rg=[5,10,20,50,100].filter(d=>d<=mx),cx=w/2,cy=h/2;
+ $('map').setAttribute('viewBox',`0 0 ${w} ${h}`);
+ let o='';for(const d of rg)o+=`<circle cx="${cx}" cy="${cy}" r="${k(d)}" fill="none" stroke="#ffffff55"/>`;
+ const P=a.map((t,i)=>{const z=Math.hypot(t.x,t.y)||.1,r=k(t.mi);return{t,i,x:cx+t.x/z*r,y:cy-t.y/z*r}});
+ for(let q=0;q<40;q++)for(const p of P)for(const b of P)if(p!==b){const dx=p.x-b.x||.1,dy=p.y-b.y,m=Math.hypot(dx,dy);if(m<27){const f=(27-m)/4/m;p.x+=dx*f;p.y+=dy*f}}
+ const box=P.map(p=>[p.x-13,p.y-13,26,26]).concat([[cx-34,cy-8,68,30]]);
+ const hit=b=>b[0]<0||b[0]+b[2]>w||b[1]<0||b[1]+b[3]>h||box.some(c=>b[0]<c[0]+c[2]&&c[0]<b[0]+b[2]&&b[1]<c[1]+c[3]&&c[1]<b[1]+b[3]);
+ let lab='';
+ for(const p of P){const tw=p.t.n.length*6.9,op=[[p.x+16,p.y-8],[p.x-16-tw,p.y-8],[p.x-tw/2,p.y+14],[p.x-tw/2,p.y-31]];const g=op.find(q=>!hit([q[0],q[1],tw,17]));if(g){box.push([g[0],g[1],tw,17]);lab+=`<text x="${g[0]}" y="${g[1]+13}" fill="#fff" font-size="14" font-weight="500">${p.t.n}</text>`}}
+ for(const d of rg.slice(-3)){const y=cy-k(d);const b=[cx-20,y-8,40,16];if(!hit([b[0],Math.max(1,b[1]),40,15]))lab+=`<text x="${cx}" y="${y+5}" text-anchor="middle" fill="#cfe1f8" font-size="13" style="paint-order:stroke" stroke="var(--band)" stroke-width="6">${d} mi</text>`}
+ const F={go:['#fff','#0a3f85','#fff'],part:['#fff','#0a3f85','#ff9a4d'],check:['var(--band)','#ffc79c','#ff9a4d'],skip:['var(--band)','#b9cde8','#7f9fca']};
+ $('map').innerHTML=o+`<circle cx="${cx}" cy="${cy}" r="5" fill="#ff9a4d"/><text x="${cx}" y="${cy+19}" text-anchor="middle" fill="#ffd3b0" font-size="13">Start</text>`+lab+P.map(p=>{const f=F[p.t.v];return`<g class="d" data-id="${p.t.id}" role="button" tabindex="0" aria-label="${p.t.n}, ${V[p.t.v]}"><title>${p.t.n}: ${V[p.t.v]}</title><circle cx="${p.x}" cy="${p.y}" r="13" fill="${f[0]}" stroke="${f[2]}" stroke-width="2"/><text x="${p.x}" y="${p.y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="${f[1]}">${p.i+1}</text></g>`}).join('');
+}
+const Q=['none','some','good','high'];
+const hr=t=>{const h=t.len/6;return h<.75?Math.round(h*60/5)*5+' minutes':h<1.3?'an hour':(Math.round(h*2)/2+' hours').replace('.5 h','½ h')};
+const rt=t=>!t.len?'Unknown, since the length is not published':t.len>=30?'More than a day of trail':'About '+hr(t)+' to ride it all'+(laps(t)>1?', so plan on '+laps(t)+' laps':'')+'.';
+const ls=t=>{const x=latest(t);return x?.status?'<br>'+ST[x.status]+', '+(days(x)<14?ago(x):day(x)):''};
+function detail(t){
+ const r=rep[t.id],d=draft[t.id]||{},st=d.status??r?.status??'',note=d.note??r?.note??'';
+ return`<div class="det"><div><p>${t.d}</p><dl><dt>Verdict</dt><dd><span class="v ${t.v}">${V[t.v]}.</span> ${t.why}</dd>${latest(t)?.status?`<dt>Latest status</dt><dd>${ST[latest(t).status]}${latest(t).tags?', '+esc(latest(t).tags):''}. Updated ${day(latest(t))}, from ${esc(latest(t).source)}. ${esc(latest(t).note)}</dd>`:''}${strip(t)?`<dt>Next hours</dt><dd>${sky(t).x}${strip(t)}</dd>`:''}<dt>Winter</dt><dd>${t.wn}</dd><dt>Difficulty</dt><dd>${lvl(t)}</dd><dt>Ride feel</dt><dd>Flow ${Q[t.f]}, scenery ${Q[t.sc]}, technical ${Q[t.te]}</dd><dt>Ride time</dt><dd>${rt(t)}</dd>${t.rank?`<dt>Rider ranking</dt><dd>${t.rank} of ${t.of||138} in ${t.of?'Wisconsin':'Minnesota'}</dd>`:''}${t.hrs?`<dt>Hours</dt><dd>${t.hrs}</dd>`:''}${t.fee?`<dt>Cost</dt><dd>${t.fee}</dd>`:''}<dt>Trailhead</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t.ad)}">${t.ad}</a></dd></dl><div class="lnk">${t.l.map(([a,b])=>`<a href="${b}">${a}</a>`).join('')}</div></div></div>`;
+}
+const cols=[['n','Trail'],['v','Today'],['mi','Drive, mi'],['len','Length, mi'],['f','Flow'],['sc','Scenery'],['te','Technical'],['w','Winter'],['rank','Rider rank']];
+let ts=null;
+function draw(){
+ const a=shown();
+ $('conds').innerHTML=Object.entries(C).map(([k,v])=>`<button data-c="${k}" aria-pressed="${k===s.cond}">${v[0]}</button>`).join('');
+ $('tip').textContent=C[s.cond][1];
+ for(const[i,o]of[['trip',TR],['feel',FE]])$(i).innerHTML=Object.entries(o).map(([k,v])=>`<button data-c="${k}" aria-pressed="${k===s[i]}">${v}</button>`).join('');
+ const dl=$('dist'),nr=s.trip!=='far';dl.min=nr?5:50;dl.max=nr?50:150;dl.step=nr?5:10;dl.value=nr?s.near:s.far;dl.disabled=s.trip==='all';$('distl').textContent=s.trip==='all'?'Any distance':(nr?'Normal ride: up to ':'Day trip: up to ')+dl.value+' miles';
+ for(const k of['q','time','lev','win','sort'])if($(k).value!==String(s[k]))$(k).value=s[k];$('home').value=H[s.home]?s.home:DT;$('newo').checked=s.newo;$('newl').hidden=!mine;if(made)$('est').textContent='Status and melting are estimates, so check with the trail crew before you drive. Last refreshed '+new Date(made*1e3).toLocaleString('en-US',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'})+'.';$('dark').checked=s.dark;
+ const best=[...a].sort((x,y)=>y.pts-x.pts).filter(t=>t.v==='go'||t.v==='part').slice(0,3);
+ $('ph').textContent=best.length?'Best bets':s.cond==='thaw'?'Rest day for singletrack':'No sure things';
+ $('picks').innerHTML=best.length?best.map(t=>`<button class="pick" data-id="${t.id}"><b>${t.n}</b><span>${t.v==='part'?'Partly open. ':''}${t.big?'A rare big trip. ':''}${t.c}, about a ${Math.round(t.mi)} mile drive, ${L(t)}. ${t.why}</span></button>`).join(''):`<p style="color:var(--onm)">${s.cond==='thaw'?'Paved and gravel trails are the kinder choice until it freezes again.':'Nothing that matches is a clear yes. Open a trail below to see what to check, or widen the filters.'}</p>`;
+ const nw=new Date(),md=(nw.getMonth()+1)*100+nw.getDate();$('ton').hidden=!(s.cond==='now'&&s.trip!=='far'&&[5,6,0].includes(nw.getDay())&&(md>=1201||md<=331)&&!(md>=205&&md<=207)&&!(md>=219&&md<=221)&&nw.getHours()<21);$('ton').textContent='Tonight: Wirth opens its snowmaking ski trails to fat bikes from 6 to 9 pm with a $20 day pass, if enough of the loop is open. Check Loppet conditions first.';
+ const w1=s.cond==='now'&&(best[0]||a[0]);$('wxb').innerHTML=w1&&strip(w1)?`<p style="font-weight:600;margin-top:18px">Next hours at ${w1.n}</p>${strip(w1)}<p style="color:var(--onm)">Orange hours are likely soft or wet.</p>`:'';
+ map(a);
+ const nx=s.trip==='all'?[]:every().filter(t=>match(t)&&!(t.big&&s.trip==='far')&&t.mi>(s.trip==='near'?s.near:s.far)).sort((x,y)=>x.mi-y.mi);
+ $('count').textContent=a.length+' of '+T.length+' trails'+(nx.length?'. Just past your limit: '+nx.slice(0,2).map(t=>t.n+' at '+Math.round(t.mi)+' miles').join(' and ')+'.':'');
+ const li=s.view==='list';$('vl').setAttribute('aria-pressed',li);$('vt').setAttribute('aria-pressed',!li);$('list').hidden=!li;$('table').hidden=li;
+ const none='<p class="empty">No trails match. Widen the distance or reset the filters.</p>';
+ if(li)$('list').innerHTML=a.map((t,i)=>`<div class="row" id="r-${t.id}"><button class="hd" data-id="${t.id}" aria-expanded="${open===t.id}"><span class="n">${i+1}</span><span><b>${t.n}</b><span class="mut">${t.c}${t.big?', rare big trip':''}${ridden(t)?', ridden':''}</span></span><span class="m mut">${Math.round(t.mi)} mi drive, ${L(t)}${t.lv?', '+lvl(t):''}<br>${W[t.w]}${ls(t)}</span><span class="v ${t.v}">${V[t.v]}</span></button>${open===t.id?detail(t):''}</div>`).join('')||none;
+ else{const b=ts?[...a].sort((x,y)=>{const k=ts[0],f=t=>k==='v'?-t.pts:'w f sc te'.split(' ').includes(k)?-t[k]:k==='len'?-(t.len||0):k==='rank'?(t.rank/(t.of||138)||9):t[k],p=f(x),q=f(y);return(p<q?-1:p>q?1:0)*ts[1]}):a;
+ $('table').innerHTML=a.length?`<table><thead><tr>${cols.map(([k,n])=>`<th${ts&&ts[0]===k?` aria-sort="${ts[1]>0?'ascending':'descending'}"`:''} class="${k==='n'?'name':''}"><button data-k="${k}">${n}</button></th>`).join('')}</tr></thead><tbody>${b.map(t=>`<tr><td class="name"><a href="#${t.id}">${t.n}</a></td><td class="v ${t.v}">${V[t.v]}</td><td>${Math.round(t.mi)}</td><td>${t.len||'Unknown'}</td><td>${Q[t.f]}</td><td>${Q[t.sc]}</td><td>${Q[t.te]}</td><td>${W[t.w]}</td><td>${t.rank?t.rank+(t.of?' in WI':' in MN'):'Not found'}</td></tr>`).join('')}</tbody></table>`:none}
+ save();
+}
+function show(id){
+ if(!T.some(t=>t.id===id))return;s.view='list';open=id;
+ if(!shown().some(t=>t.id===id))Object.assign(s,{trip:'all',lev:'',win:'0',newo:false,dark:false,q:''});
+ draw();$('r-'+id)?.scrollIntoView({block:'start'});
+}
+const go=id=>{if(location.hash==='#'+id)show(id);else location.hash=id};
+const homes=()=>{$('home').innerHTML=Object.keys(H).map(k=>`<option>${k}</option>`).join('')};homes();
+$('conds').onclick=e=>{const c=e.target.dataset.c;if(c){s.cond=c;draw();$('conds').querySelector(`[data-c=${c}]`).focus()}};
+for(const i of['trip','feel'])$(i).onclick=e=>{const c=e.target.dataset.c;if(c){s[i]=c;draw();$(i).querySelector(`[data-c=${c}]`).focus()}};
+$('dist').addEventListener('input',e=>{s[s.trip==='far'?'far':'near']=+e.target.value;draw()});
+for(const k of['q','home','time','lev','win','sort'])$(k).addEventListener('input',e=>{s[k]=e.target.value;draw()});
+$('dark').onchange=e=>{s.dark=e.target.checked;draw()};
+$('newo').onchange=e=>{s.newo=e.target.checked;draw()};
+$('reset').onclick=()=>{s={...D,cond:s.cond,home:s.home,view:s.view};draw()};
+$('vl').onclick=()=>{s.view='list';draw()};$('vt').onclick=()=>{s.view='table';draw()};
+$('picks').onclick=e=>{const b=e.target.closest('[data-id]');if(b)go(b.dataset.id)};
+$('map').onclick=e=>{const b=e.target.closest('[data-id]');if(b)go(b.dataset.id)};
+$('map').onkeydown=e=>{const b=e.target.closest('[data-id]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(b.dataset.id)}};
+$('table').onclick=e=>{const k=e.target.dataset.k;if(k){ts=[k,ts&&ts[0]===k?-ts[1]:1];draw()}else{const h=e.target.getAttribute('href');if(h){e.preventDefault();go(h.slice(1))}}};
+$('list').onclick=e=>{const b=e.target.closest('.hd');if(!b)return;const id=b.dataset.id;open=open===id?null:id;draw();$('r-'+id).querySelector('.hd').focus({preventScroll:true})};
+$('list').addEventListener('input',e=>{const f=e.target.closest('form');if(f&&e.target.name!=='ridden')draft[f.dataset.id]={status:f.status.value,note:f.note.value}});
+const say=(id,m)=>{const p=$('r-'+id)?.querySelector('[role=status]');if(p)p.textContent=m};
+const redraw=()=>{if(document.activeElement?.closest?.('.log')&&/TEXTAREA|SELECT/.test(document.activeElement.tagName))return;draw()};
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+const h=window.claude?.hot;h?.snapshot?.(()=>({draft,open}));
+const start=d=>{if(d?.draft)draft=d.draft;if(d?.open)open=d.open;draw();if(location.hash)show(location.hash.slice(1))};
+h?.ready?h.ready(start):start(h?.data);
+const ro=new ResizeObserver(()=>map(shown()));ro.observe($('map').parentNode);
+fetch('weather.json').then(x=>x.ok?x.json():null).then(x=>{if(x?.t){wx=x;redraw()}}).catch(()=>{});
+fetch('status.json').then(x=>x.ok?x.json():null).then(x=>{if(x?.t){auto=x.t;made=x.made;redraw()}}).catch(()=>{});
+}
+</script></body></html>
