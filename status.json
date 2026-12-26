@@ -1,5 +1,5 @@
 {
- "made": 1798298533,
+ "made": 1798306697,
  "t": {
   "highland-park": {
    "status": "open",
@@ -10,9 +10,9 @@
   },
   "cuyuna": {
    "status": "open",
-   "tags": "groomed",
+   "tags": "groomed, very soft",
    "at": "2026-12-26T18:00:00Z",
-   "note": "Yawkey, Sagamore, both Draglines and the connectors are groomed. Galloping Goose is next. Ride only the winter grooming trails, and turn around if you leave ruts.",
+   "note": "Very soft snow. Haul Road, Sagamore, both Draglines and the connectors are groomed, and Galloping Goose and Bobsled are waiting. A broken-down groomer is beside the trail in Yawkey. Turn around if you leave ruts.",
    "source": "Trailbot"
   },
   "west-lake-marion": {
@@ -102,7 +102,7 @@
   "elm-creek": {
    "status": "closed",
    "tags": "icy",
-   "at": "2026-12-26T12:38:00Z",
+   "at": "2026-12-26T17:38:00Z",
    "note": "Three Rivers lists it closed. The trail crew reported a lot of ice on December 22.",
    "source": "Three Rivers and Trailbot"
   },
