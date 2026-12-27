@@ -9,4 +9,6 @@ It ranks 29 trails by crew reports, likely melting and the hourly forecast. Stat
 - `status.json` holds short summaries of trail crew reports from [Trailbot](https://trailbot.com/trails/morc) and the Three Rivers Park District.
 - `weather.json` holds the hourly forecast from the National Weather Service.
 
-The two data files are refreshed each morning and midday.
+- `forecast.py` refreshes the forecast at most once an hour, in one shared copy on the `forecast` branch. Opening the site never contacts the National Weather Service.
+
+Crew reports are refreshed each morning and midday.

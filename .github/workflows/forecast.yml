@@ -1,0 +1,30 @@
+# One shared forecast for every visitor. This looks every 15 minutes, but forecast.py asks the
+# National Weather Service for new data at most once an hour. The result goes on the "forecast" branch.
+name: Refresh forecast
+on:
+  schedule:
+    - cron: '4,19,34,49 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [forecast.py, .github/workflows/forecast.yml]
+permissions:
+  contents: write
+concurrency:
+  group: forecast
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh if an hour has passed
+        run: |
+          if git fetch -q --depth 1 origin forecast; then git show FETCH_HEAD:weather.json > /tmp/prev.json; else cp weather.json /tmp/prev.json; fi
+          python3 forecast.py /tmp/prev.json /tmp/new.json
+          [ -f /tmp/new.json ] || exit 0
+          git switch -q --orphan shared
+          cp /tmp/new.json weather.json
+          git add weather.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m 'Refresh forecast'
+          git push -q -f origin HEAD:forecast
