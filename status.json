@@ -1,5 +1,5 @@
 {
- "made": 1798306697,
+ "made": 1798375142,
  "t": {
   "highland-park": {
    "status": "open",
@@ -80,9 +80,9 @@
   },
   "bertram": {
    "status": "open",
-   "tags": "fresh snow",
-   "at": "2026-12-23T18:00:00Z",
-   "note": "Rideable with low pressure, but hard going until packed.",
+   "tags": "packed",
+   "at": "2026-12-26T18:00:00Z",
+   "note": "Packed in well and riding great. A short two-way stretch below the campground overlook is drifted but passable. Go early, since midday gets just above freezing.",
    "source": "Trailbot"
   },
   "braemar": {
@@ -101,9 +101,9 @@
   },
   "elm-creek": {
    "status": "closed",
-   "tags": "icy",
-   "at": "2026-12-26T17:38:00Z",
-   "note": "Three Rivers lists it closed. The trail crew reported a lot of ice on December 22.",
+   "tags": "",
+   "at": "2026-12-27T12:38:00Z",
+   "note": "Three Rivers lists it closed, though the trail crew said on December 26 that it was in good shape. Check with the park first.",
    "source": "Three Rivers and Trailbot"
   },
   "hillside": {
@@ -115,9 +115,9 @@
   },
   "lake-rebecca": {
    "status": "open",
-   "tags": "loose, soft",
-   "at": "2026-12-24T18:00:00Z",
-   "note": "About three inches of new snow and riding well.",
+   "tags": "packed",
+   "at": "2026-12-26T18:00:00Z",
+   "note": "Packed and rolling well. Lower your tire pressure if you slide around, and ride the edges now and then to widen the track.",
    "source": "Trailbot"
   },
   "lebanon-hills": {
