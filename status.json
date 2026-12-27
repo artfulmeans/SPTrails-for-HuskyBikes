@@ -1,5 +1,5 @@
 {
- "made": 1798375142,
+ "made": 1798393130,
  "t": {
   "highland-park": {
    "status": "open",
@@ -11,7 +11,7 @@
   "cuyuna": {
    "status": "open",
    "tags": "groomed, very soft",
-   "at": "2026-12-26T18:00:00Z",
+   "at": "2026-12-27T18:00:00Z",
    "note": "Very soft snow. Haul Road, Sagamore, both Draglines and the connectors are groomed, and Galloping Goose and Bobsled are waiting. A broken-down groomer is beside the trail in Yawkey. Turn around if you leave ruts.",
    "source": "Trailbot"
   },
@@ -37,10 +37,10 @@
    "source": "Trailbot"
   },
   "kiwanis": {
-   "status": "open",
+   "status": "caution",
    "tags": "groomed",
-   "at": "2026-12-25T18:00:00Z",
-   "note": "Snow is set up and ready.",
+   "at": "2026-12-27T18:00:00Z",
+   "note": "Open when frozen, closed whenever it is above freezing.",
    "source": "Trailbot"
   },
   "sechler": {
@@ -102,7 +102,7 @@
   "elm-creek": {
    "status": "closed",
    "tags": "",
-   "at": "2026-12-27T12:38:00Z",
+   "at": "2026-12-27T17:38:00Z",
    "note": "Three Rivers lists it closed, though the trail crew said on December 26 that it was in good shape. Check with the park first.",
    "source": "Three Rivers and Trailbot"
   },
