@@ -1,5 +1,5 @@
 {
- "made": 1798461518,
+ "made": 1798479521,
  "t": {
   "highland-park": {
    "status": "open",
@@ -10,9 +10,9 @@
   },
   "cuyuna": {
    "status": "open",
-   "tags": "groomed, very soft",
-   "at": "2026-12-27T18:00:00Z",
-   "note": "Very soft snow. Haul Road, Sagamore, both Draglines and the connectors are groomed, and Galloping Goose and Bobsled are waiting. A broken-down groomer is beside the trail in Yawkey. Turn around if you leave ruts.",
+   "tags": "groomed",
+   "at": "2026-12-28T18:00:00Z",
+   "note": "Yawkey, Sagamore, both Draglines, Galloping Goose and the connectors are groomed. Let fresh grooming set, and turn around if you leave ruts.",
    "source": "Trailbot"
   },
   "west-lake-marion": {
@@ -106,7 +106,7 @@
   "elm-creek": {
    "status": "closed",
    "tags": "",
-   "at": "2026-12-28T12:38:00Z",
+   "at": "2026-12-28T17:38:00Z",
    "note": "Three Rivers lists it closed, though the trail crew said on December 26 that it was in good shape. Check with the park first.",
    "source": "Three Rivers and Trailbot"
   },
@@ -132,11 +132,12 @@
    "source": "Trailbot"
   },
   "lone-lake": {
-   "status": "open",
-   "tags": "soft",
-   "at": "2026-12-24T18:00:00Z",
-   "note": "Rideable at low pressure on a snowshoe-packed base.",
-   "source": "Trailbot"
+   "status": "caution",
+   "tags": "",
+   "at": "2026-12-28T18:00:00Z",
+   "note": "Freezing and thawing again. Ride only while it is below freezing.",
+   "source": "Trailbot",
+   "max": 33
   },
   "river-bottoms": {
    "status": "open",
@@ -188,12 +189,11 @@
    "source": "Trailbot"
   },
   "theodore-wirth": {
-   "status": "caution",
-   "tags": "",
+   "status": "closed",
+   "tags": "wet, muddy",
    "at": "2026-12-28T18:00:00Z",
-   "note": "Excellent riding right now. Stay off once it reaches 30\u00b0, to keep ruts out of the snow.",
-   "source": "Trailbot",
-   "max": 30
+   "note": "Closed for warm temperatures and expected rain, with bare, thawing dirt in places. An open gate does not mean the trail is open.",
+   "source": "Trailbot"
   }
  }
 }
