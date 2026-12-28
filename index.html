@@ -81,7 +81,7 @@ th button{background:none;border:0;padding:8px 0;font-weight:600;text-align:left
 </div>
 <div class="bar"><p id="count" aria-live="polite" style="font-weight:600"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="vl">List</button><button class="btn" id="vt">Compare</button><button class="btn" id="reset">Reset filters</button></div></div>
 <div id="list"></div><div id="table" class="scroll" hidden></div>
-<p class="mut" style="margin-top:28px;max-width:75ch">Drive miles are estimates: straight-line distance plus about a quarter, less on long trips. Ride times assume 6 mph, so soft snow will take longer. Flow, scenery and technical ratings are Claude's read of trail descriptions and rider reviews. Trail reports are refreshed each morning and midday from <a href="https://trailbot.com/trails/morc">Trailbot</a> and the Three Rivers Park District, with the crew's own update date. Reports older than five days show as check first. Hourly weather is the National Weather Service forecast, refreshed about once an hour in one shared copy for all visitors. The page treats an hour as soft at 34° or above, at 32° or above in sun, or when rain is likely, so it is an estimate and shaded trails may hold up longer. Conditions change fast, so look again before you drive. Rider ranking is Singletracks' order within each state, which covers 138 Minnesota and 391 Wisconsin trails. Trail facts gathered December 25, 2026.</p>
+<p class="mut" style="margin-top:28px;max-width:75ch">Drive miles are estimates: straight-line distance plus about a quarter, less on long trips. Ride times assume 6 mph, so soft snow will take longer. Flow, scenery and technical ratings are Claude's read of trail descriptions and rider reviews. Trail reports are refreshed each morning and midday from <a href="https://trailbot.com/trails/morc">Trailbot</a> and the Three Rivers Park District, with the crew's own update date. Reports older than five days show as check first. Hourly weather is the National Weather Service forecast, refreshed about once an hour in one shared copy for all visitors. The page treats an hour as soft at 34° or above, at 32° or above in sun, or when rain is likely, and sooner if the trail crew sets a lower limit, so it is an estimate and shaded trails may hold up longer. Conditions change fast, so look again before you drive. Rider ranking is Singletracks' order within each state, which covers 138 Minnesota and 391 Wisconsin trails. Trail facts gathered December 25, 2026.</p>
 </main>
 <script>
 {
@@ -155,7 +155,8 @@ const dayList=()=>{if(!fresh())return[];const t=T.find(t=>wx.t[t.id]);return t?[
 const noon=d=>new Date(d+'T12:00:00'),dayName=d=>noon(d).toLocaleDateString('en-US',{weekday:'long'}),dayLong=d=>noon(d).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
 const hrs=t=>{if(!fresh())return[];if(s.day)return on(t,s.day);const n=Date.now()/1e3-3600;return(wx.t[t.id]||[]).filter(h=>h[0]>n).slice(0,14)};
 const melts=t=>[10,11,0,1,2].includes(new Date().getMonth())&&!/dry/.test(latest(t)?.tags||'');
-const soft=(t,h)=>h[3]>=50||melts(t)&&(h[1]>=34||h[1]>=32&&!!h[2]);
+/* A crew can set its own cutoff: max in status.json is the temperature at which it asks riders to stay off. */
+const soft=(t,h)=>h[3]>=50||melts(t)&&(h[1]>=(latest(t)?.max||34)||h[1]>=32&&!!h[2]);
 const hh=h=>new Date(h[0]*1e3).toLocaleTimeString('en-US',{hour:'numeric',timeZone:'America/Chicago'}).toLowerCase();
 /* A picked day: looks for the longest firm stretch between 6 am and 10 pm. */
 function skyDay(t){
@@ -192,7 +193,7 @@ function base(t){
   if(r.status==='closed')return days(r)<=5?['skip','Reported closed '+ago(r)+'.']:['check','Last reported closed '+day(r)+'.'];
   if(days(r)>5)return['check','No report since '+day(r)+'.'];
   const g=r.tags?' '+r.tags[0].toUpperCase()+r.tags.slice(1)+'.':'';
-  return r.status==='open'?['go','Reported open '+ago(r)+'.'+esc(g)]:r.status==='partial'?['part','Reported '+ago(r)+'.'+(r.note?' '+esc(r.note):'')+(r.tags?' Surface: '+esc(r.tags)+'.':'')]:['check',ST[r.status]+', reported '+ago(r)+'.'+esc(g)];
+  return r.status==='open'?['go','Reported open '+ago(r)+'.'+esc(g)]:r.status==='partial'?['part','Reported '+ago(r)+'.'+(r.note?' '+esc(r.note):'')+(r.tags?' Surface: '+esc(r.tags)+'.':'')]:['check',ST[r.status]+', reported '+ago(r)+'.'+esc(g)+(r.note?' '+esc(r.note):'')];
  }
  if(c==='dirt')return t.winter?['skip','Runs only on winter snowpack.']:t.id==='river-bottoms'?['go','Fine when dry. Stay off after floods or heavy rain.']:['go','Open singletrack season.'];
  if(c==='thaw')return['skip','Too soft above freezing.'];

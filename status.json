@@ -1,5 +1,5 @@
 {
- "made": 1798393130,
+ "made": 1798461518,
  "t": {
   "highland-park": {
    "status": "open",
@@ -41,7 +41,8 @@
    "tags": "groomed",
    "at": "2026-12-27T18:00:00Z",
    "note": "Open when frozen, closed whenever it is above freezing.",
-   "source": "Trailbot"
+   "source": "Trailbot",
+   "max": 33
   },
   "sechler": {
    "status": "open",
@@ -62,14 +63,16 @@
    "tags": "packing in",
    "at": "2026-12-26T18:00:00Z",
    "note": "Not groomed, but riders are packing it in. Stay off whenever it is above freezing, which is expected this week.",
-   "source": "Trailbot"
+   "source": "Trailbot",
+   "max": 33
   },
   "willow-river": {
    "status": "caution",
    "tags": "packing in",
    "at": "2026-12-26T18:00:00Z",
    "note": "Not groomed, but riders are packing it in. Stay off whenever it is above freezing, which is expected this week.",
-   "source": "Trailbot"
+   "source": "Trailbot",
+   "max": 33
   },
   "battle-creek": {
    "status": "partial",
@@ -97,12 +100,13 @@
    "tags": "fast",
    "at": "2026-12-26T18:00:00Z",
    "note": "Riding fast and in very good shape. Stay off above freezing.",
-   "source": "Trailbot"
+   "source": "Trailbot",
+   "max": 33
   },
   "elm-creek": {
    "status": "closed",
    "tags": "",
-   "at": "2026-12-27T17:38:00Z",
+   "at": "2026-12-28T12:38:00Z",
    "note": "Three Rivers lists it closed, though the trail crew said on December 26 that it was in good shape. Check with the park first.",
    "source": "Three Rivers and Trailbot"
   },
@@ -184,11 +188,12 @@
    "source": "Trailbot"
   },
   "theodore-wirth": {
-   "status": "open",
-   "tags": "loose, powder",
-   "at": "2026-12-24T18:00:00Z",
-   "note": "Fully open and being packed in by riders. On the Loppet side, Conundrum and 45 North are open and Area 36 is closed for the season.",
-   "source": "Trailbot"
+   "status": "caution",
+   "tags": "",
+   "at": "2026-12-28T18:00:00Z",
+   "note": "Excellent riding right now. Stay off once it reaches 30\u00b0, to keep ruts out of the snow.",
+   "source": "Trailbot",
+   "max": 30
   }
  }
 }
