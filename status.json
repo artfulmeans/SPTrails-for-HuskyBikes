@@ -1,5 +1,5 @@
 {
- "made": 1798479521,
+ "made": 1798547932,
  "t": {
   "highland-park": {
    "status": "open",
@@ -18,8 +18,8 @@
   "west-lake-marion": {
    "status": "open",
    "tags": "",
-   "at": "2026-12-23T18:00:00Z",
-   "note": "",
+   "at": "2026-12-28T18:00:00Z",
+   "note": "A vehicle damaged a fence, and repairs are planned.",
    "source": "Trailbot"
   },
   "woolly": {
@@ -106,7 +106,7 @@
   "elm-creek": {
    "status": "closed",
    "tags": "",
-   "at": "2026-12-28T17:38:00Z",
+   "at": "2026-12-29T12:38:00Z",
    "note": "Three Rivers lists it closed, though the trail crew said on December 26 that it was in good shape. Check with the park first.",
    "source": "Three Rivers and Trailbot"
   },
@@ -118,17 +118,17 @@
    "source": "Trailbot"
   },
   "lake-rebecca": {
-   "status": "open",
-   "tags": "packed",
-   "at": "2026-12-26T18:00:00Z",
-   "note": "Packed and rolling well. Lower your tire pressure if you slide around, and ride the edges now and then to widen the track.",
+   "status": "caution",
+   "tags": "",
+   "at": "2026-12-28T18:00:00Z",
+   "note": "",
    "source": "Trailbot"
   },
   "lebanon-hills": {
-   "status": "open",
-   "tags": "fresh snow",
-   "at": "2026-12-24T18:00:00Z",
-   "note": "About six inches of new snow to pack in. The north and west side of the blue trail is closed for restoration.",
+   "status": "caution",
+   "tags": "slush, possible ice",
+   "at": "2026-12-28T18:00:00Z",
+   "note": "Melting, with some slush and possibly refrozen ice. Only green, black, red and the east side blue lake loop are open during clearing work.",
    "source": "Trailbot"
   },
   "lone-lake": {
