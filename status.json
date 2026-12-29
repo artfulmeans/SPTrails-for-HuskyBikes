@@ -1,5 +1,5 @@
 {
- "made": 1798547932,
+ "made": 1798565935,
  "t": {
   "highland-park": {
    "status": "open",
@@ -11,8 +11,8 @@
   "cuyuna": {
    "status": "open",
    "tags": "groomed",
-   "at": "2026-12-28T18:00:00Z",
-   "note": "Yawkey, Sagamore, both Draglines, Galloping Goose and the connectors are groomed. Let fresh grooming set, and turn around if you leave ruts.",
+   "at": "2026-12-29T18:00:00Z",
+   "note": "All winter fat bike trails are groomed. Ride only when frozen and firm, and mornings are best. Turn back if the snow is soft or you leave ruts.",
    "source": "Trailbot"
   },
   "west-lake-marion": {
@@ -106,7 +106,7 @@
   "elm-creek": {
    "status": "closed",
    "tags": "",
-   "at": "2026-12-29T12:38:00Z",
+   "at": "2026-12-29T17:38:00Z",
    "note": "Three Rivers lists it closed, though the trail crew said on December 26 that it was in good shape. Check with the park first.",
    "source": "Three Rivers and Trailbot"
   },
@@ -190,9 +190,9 @@
   },
   "theodore-wirth": {
    "status": "closed",
-   "tags": "wet, muddy",
-   "at": "2026-12-28T18:00:00Z",
-   "note": "Closed for warm temperatures and expected rain, with bare, thawing dirt in places. An open gate does not mean the trail is open.",
+   "tags": "soft, melting",
+   "at": "2026-12-29T18:00:00Z",
+   "note": "Still at or above freezing, so please stay off to avoid leaving ruts.",
    "source": "Trailbot"
   }
  }
