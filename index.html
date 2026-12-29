@@ -81,7 +81,7 @@ th button{background:none;border:0;padding:8px 0;font-weight:600;text-align:left
 </div>
 <div class="bar"><p id="count" aria-live="polite" style="font-weight:600"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="vl">List</button><button class="btn" id="vt">Compare</button><button class="btn" id="reset">Reset filters</button></div></div>
 <div id="list"></div><div id="table" class="scroll" hidden></div>
-<p class="mut" style="margin-top:28px;max-width:75ch">Drive miles are estimates: straight-line distance plus about a quarter, less on long trips. Ride times assume 6 mph, so soft snow will take longer. Flow, scenery and technical ratings are Claude's read of trail descriptions and rider reviews. Trail reports are refreshed each morning and midday from <a href="https://trailbot.com/trails/morc">Trailbot</a> and the Three Rivers Park District, with the crew's own update date. Reports older than five days show as check first. Hourly weather is the National Weather Service forecast, refreshed about once an hour in one shared copy for all visitors. The page treats an hour as soft at 34° or above, at 32° or above in sun, or when rain is likely, and sooner if the trail crew sets a lower limit, so it is an estimate and shaded trails may hold up longer. Conditions change fast, so look again before you drive. Rider ranking is Singletracks' order within each state, which covers 138 Minnesota and 391 Wisconsin trails. Trail facts gathered December 25, 2026.</p>
+<p class="mut" style="margin-top:28px;max-width:75ch">Drive miles are estimates: straight-line distance plus about a quarter, less on long trips. Ride times assume 6 mph, so soft snow will take longer. Flow, scenery and technical ratings are Claude's read of trail descriptions and rider reviews. Trail reports are refreshed each morning and midday from <a href="https://trailbot.com/trails/morc">Trailbot</a> and the Three Rivers Park District, with the crew's own update date. Reports older than five days show as check first. Hourly weather is the National Weather Service forecast, refreshed when you open the page if it is over an hour old. The page treats an hour as soft at 34° or above, at 32° or above in sun, or when rain is likely, and sooner if the trail crew sets a lower limit, so it is an estimate and shaded trails may hold up longer. Conditions change fast, so look again before you drive. Rider ranking is Singletracks' order within each state, which covers 138 Minnesota and 391 Wisconsin trails. Trail facts gathered December 25, 2026.</p>
 </main>
 <script>
 {
@@ -295,12 +295,26 @@ const h=window.claude?.hot;h?.snapshot?.(()=>({draft,open,day:s.day}));
 const start=d=>{if(d?.draft)draft=d.draft;if(d?.open)open=d.open;if(d?.day)s.day=d.day;draw();if(location.hash)show(location.hash.slice(1))};
 h?.ready?h.ready(start):start(h?.data);
 const ro=new ResizeObserver(()=>map(shown()));ro.observe($('map').parentNode);
-/* The forecast: weather.json first, then the shared copy that a GitHub job refreshes at most once an hour for everyone. Opening this page never asks the National Weather Service for anything. claude.ai pages can't reach other sites, so there the file beside the page is all there is. */
-const SHARED='https://raw.githubusercontent.com/artfulmeans/SPTrails-for-HuskyBikes/forecast/weather.json';
-let last=0,seen=hour0();
+/* The forecast: weather.json first, then the shared copy a GitHub job saves. Only if both are over an hour old does this browser ask the National Weather Service, and it keeps that answer for an hour, so repeat visits don't ask again. claude.ai pages can't reach other sites, so there the file beside the page is all there is. Rows match forecast.py. */
+const SHARED='https://raw.githubusercontent.com/artfulmeans/SPTrails-for-HuskyBikes/forecast/weather.json',KEY='trail-forecast';
+const old=()=>!wx||Date.now()/1e3-wx.made>=3600;
+const take=n=>{if(n?.t&&!(wx?.made>=n.made)){wx=n;redraw()}};
+const row=h=>[Date.parse(h.startTime)/1e3,h.temperature,h.isDaytime&&/Sunny|Clear/.test(h.shortForecast)?1:0,/Rain|Drizzle|Shower|Thunder|Sleet/.test(h.shortForecast)&&!/Snow Shower/.test(h.shortForecast)?h.probabilityOfPrecipitation?.value||0:0,/Snow/.test(h.shortForecast)?1:0];
+let seen=hour0(),busy=false,last=0,mem={};
 async function live(){
- if(/claude/.test(location.hostname)||Date.now()-last<9e5||wx&&Date.now()/1e3-wx.made<3600)return;last=Date.now();
- try{const x=await fetch(SHARED),n=x.ok&&await x.json();if(n?.t&&!(wx?.made>=n.made)){wx=n;redraw()}}catch{}
+ if(/claude/.test(location.hostname)||busy||!old()||Date.now()-last<9e5)return;busy=true;last=Date.now();
+ try{
+  try{mem=JSON.parse(localStorage.getItem(KEY))||mem}catch{}
+  take(mem);
+  if(old())try{const x=await fetch(SHARED);if(x.ok)take(await x.json())}catch{}
+  if(old()&&wx?.g&&!(Date.now()/1e3-(mem.tried||0)<3600)){
+   const keep=v=>{mem=v;try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}},tried=Date.now()/1e3;keep({...mem,tried});
+   const stale=!fresh(),q=[...T].sort((a,b)=>geo(a).mi-geo(b).mi).filter(t=>wx.g[t.id]),got={};
+   const one=async()=>{let t;while(t=q.shift())for(let k=0;k<2&&!got[t.id];k++)try{const x=await fetch(wx.g[t.id]);if(!x.ok)throw 0;const n=(await x.json()).properties.periods.map(row);if(n.length)got[t.id]=[...(wx.t[t.id]||[]).filter(h=>h[0]>=tried-108e3&&h[0]<n[0][0]),...n]}catch{await new Promise(r=>setTimeout(r,3e3))}};
+   await Promise.all([one(),one(),one()]);
+   if(Object.keys(got).length>=T.length*.8){const n={made:tried,tried,g:wx.g,t:stale?got:{...wx.t,...got}};keep(n);take(n)}
+  }
+ }finally{busy=false}
 }
 const tick=()=>{if(hour0()!==seen){seen=hour0();if(s.day&&s.day<=today())s.day='';redraw()}live()};
 setInterval(tick,6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
