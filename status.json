@@ -1,5 +1,5 @@
 {
- "made": 1798720724,
+ "made": 1798738719,
  "t": {
   "highland-park": {
    "status": "partial",
@@ -11,7 +11,7 @@
   "cuyuna": {
    "status": "open",
    "tags": "groomed",
-   "at": "2026-12-30T18:00:00Z",
+   "at": "2026-12-31T18:00:00Z",
    "note": "All winter fat bike trails are groomed. Ride only when frozen and firm, and mornings are best. Turn back if the snow is soft or you leave ruts.",
    "source": "Trailbot"
   },
@@ -106,7 +106,7 @@
   "elm-creek": {
    "status": "closed",
    "tags": "",
-   "at": "2026-12-31T12:38:00Z",
+   "at": "2026-12-31T17:38:00Z",
    "note": "Three Rivers lists it closed, though the trail crew said on December 26 that it was in good shape. Check with the park first.",
    "source": "Three Rivers and Trailbot"
   },
