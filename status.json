@@ -1,5 +1,5 @@
 {
- "made": 1798652288,
+ "made": 1798720724,
  "t": {
   "highland-park": {
    "status": "partial",
@@ -106,7 +106,7 @@
   "elm-creek": {
    "status": "closed",
    "tags": "",
-   "at": "2026-12-30T17:38:00Z",
+   "at": "2026-12-31T12:38:00Z",
    "note": "Three Rivers lists it closed, though the trail crew said on December 26 that it was in good shape. Check with the park first.",
    "source": "Three Rivers and Trailbot"
   },
@@ -155,9 +155,9 @@
   },
   "murphy-hanrehan": {
    "status": "open",
-   "tags": "packed",
-   "at": "2026-12-25T18:00:00Z",
-   "note": "About three inches of settled snow, packing in very well for fat bikes.",
+   "tags": "packed, freeze/thaw",
+   "at": "2026-12-30T18:00:00Z",
+   "note": "Nearly all snow and frozen slush. You do not need studs.",
    "source": "Trailbot"
   },
   "rice-creek": {
@@ -189,10 +189,10 @@
    "source": "Trailbot"
   },
   "theodore-wirth": {
-   "status": "closed",
-   "tags": "soft, melting",
-   "at": "2026-12-29T18:00:00Z",
-   "note": "Still at or above freezing, so please stay off to avoid leaving ruts.",
+   "status": "caution",
+   "tags": "",
+   "at": "2026-12-31T18:00:00Z",
+   "note": "Turn back if the dirt is getting soft or you leave ruts.",
    "source": "Trailbot"
   }
  }
