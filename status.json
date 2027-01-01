@@ -1,5 +1,5 @@
 {
- "made": 1798807120,
+ "made": 1798825128,
  "t": {
   "highland-park": {
    "status": "partial",
@@ -105,7 +105,7 @@
   "elm-creek": {
    "status": "closed",
    "tags": "",
-   "at": "2027-01-01T12:38:00Z",
+   "at": "2027-01-01T17:38:00Z",
    "note": "Three Rivers lists it closed, though the trail crew said on December 26 that it was in good shape. Check with the park first.",
    "source": "Three Rivers and Trailbot"
   },
