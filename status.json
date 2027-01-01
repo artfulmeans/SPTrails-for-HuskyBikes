@@ -1,5 +1,5 @@
 {
- "made": 1798738719,
+ "made": 1798807120,
  "t": {
   "highland-park": {
    "status": "partial",
@@ -12,7 +12,7 @@
    "status": "open",
    "tags": "groomed",
    "at": "2026-12-31T18:00:00Z",
-   "note": "All winter fat bike trails are groomed. Ride only when frozen and firm, and mornings are best. Turn back if the snow is soft or you leave ruts.",
+   "note": "All winter fat bike trails are groomed and in great shape. Studs are recommended. Ride only when frozen and firm, and turn back if you leave ruts.",
    "source": "Trailbot"
   },
   "west-lake-marion": {
@@ -31,24 +31,23 @@
   },
   "lowes-creek": {
    "status": "open",
-   "tags": "groomed, soft",
-   "at": "2026-12-25T18:00:00Z",
-   "note": "Groomed twice after the first big snow and still firming up.",
+   "tags": "freeze/thaw",
+   "at": "2026-12-31T18:00:00Z",
+   "note": "Ride early while it is cold and firm, and skip it when soft. Expect more ice in the coming days.",
    "source": "Trailbot"
   },
   "kiwanis": {
-   "status": "caution",
-   "tags": "groomed",
-   "at": "2026-12-27T18:00:00Z",
-   "note": "Open when frozen, closed whenever it is above freezing.",
-   "source": "Trailbot",
-   "max": 33
+   "status": "closed",
+   "tags": "",
+   "at": "2026-12-31T18:00:00Z",
+   "note": "Closed to protect the trail until snow and cold return, which could take a couple of weeks.",
+   "source": "Trailbot"
   },
   "sechler": {
-   "status": "open",
-   "tags": "crunchy, powder",
-   "at": "2026-12-16T18:00:00Z",
-   "note": "Light snow cover. The river was rising, so crossings may be tricky.",
+   "status": "caution",
+   "tags": "sloppy",
+   "at": "2026-12-31T18:00:00Z",
+   "note": "Melting snow and mud. Not much fun right now.",
    "source": "Trailbot"
   },
   "whitetail-ridge": {
@@ -106,7 +105,7 @@
   "elm-creek": {
    "status": "closed",
    "tags": "",
-   "at": "2026-12-31T17:38:00Z",
+   "at": "2027-01-01T12:38:00Z",
    "note": "Three Rivers lists it closed, though the trail crew said on December 26 that it was in good shape. Check with the park first.",
    "source": "Three Rivers and Trailbot"
   },
@@ -126,9 +125,9 @@
   },
   "lebanon-hills": {
    "status": "caution",
-   "tags": "slush, possible ice",
-   "at": "2026-12-28T18:00:00Z",
-   "note": "Melting, with some slush and possibly refrozen ice. Only green, black, red and the east side blue lake loop are open during clearing work.",
+   "tags": "icy spots",
+   "at": "2026-12-31T18:00:00Z",
+   "note": "Mostly good with a few icy places, but likely to get worse this weekend. Ride in the cooler, shadier hours. Only black, red, green and the southeast blue lake loop are open, with cut brush on the trail.",
    "source": "Trailbot"
   },
   "lone-lake": {
