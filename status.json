@@ -1,5 +1,5 @@
 {
- "made": 1798893522,
+ "made": 1798911483,
  "t": {
   "highland-park": {
    "status": "partial",
@@ -11,8 +11,8 @@
   "cuyuna": {
    "status": "open",
    "tags": "groomed",
-   "at": "2026-12-31T18:00:00Z",
-   "note": "All winter fat bike trails are groomed and in great shape. Studs are recommended. Ride only when frozen and firm, and turn back if you leave ruts.",
+   "at": "2027-01-02T18:00:00Z",
+   "note": "All winter fat bike trails are groomed and in good shape for now, with warm weather coming. Ride only when frozen and firm, and turn back if you leave ruts.",
    "source": "Trailbot"
   },
   "west-lake-marion": {
@@ -105,7 +105,7 @@
   "elm-creek": {
    "status": "closed",
    "tags": "",
-   "at": "2027-01-02T12:38:00Z",
+   "at": "2027-01-02T17:38:00Z",
    "note": "Three Rivers lists it closed, though the trail crew said on December 26 that it was in good shape. Check with the park first.",
    "source": "Three Rivers and Trailbot"
   },
@@ -189,9 +189,9 @@
   },
   "theodore-wirth": {
    "status": "caution",
-   "tags": "",
-   "at": "2026-12-31T18:00:00Z",
-   "note": "Turn back if the dirt is getting soft or you leave ruts.",
+   "tags": "icy",
+   "at": "2027-01-02T18:00:00Z",
+   "note": "North Loop looked decent this morning, but the Luce Line to reach it is very icy, so studs are wise. Turn back if you leave ruts in the dirt.",
    "source": "Trailbot"
   }
  }
