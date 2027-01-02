@@ -1,5 +1,5 @@
 {
- "made": 1798825128,
+ "made": 1798893522,
  "t": {
   "highland-park": {
    "status": "partial",
@@ -105,15 +105,15 @@
   "elm-creek": {
    "status": "closed",
    "tags": "",
-   "at": "2027-01-01T17:38:00Z",
+   "at": "2027-01-02T12:38:00Z",
    "note": "Three Rivers lists it closed, though the trail crew said on December 26 that it was in good shape. Check with the park first.",
    "source": "Three Rivers and Trailbot"
   },
   "hillside": {
    "status": "open",
-   "tags": "powder",
-   "at": "2026-12-24T18:00:00Z",
-   "note": "Fresh snow, ready for fat bikes.",
+   "tags": "crunchy, icy",
+   "at": "2027-01-01T18:00:00Z",
+   "note": "Holding up well, mostly crisp with a few icy spots. Studs help but are not needed. Likely to close all next week for the warm-up.",
    "source": "Trailbot"
   },
   "lake-rebecca": {
